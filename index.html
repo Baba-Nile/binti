@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BintiCare Foundation — Empowering Girls Across Kenya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root {
+  --rose:        #e8265e;
+  --rose-light:  #ff6b9d;
+  --rose-pale:   #fff0f5;
+  --rose-muted:  rgba(232,38,94,0.08);
+  --ink:         #0e0810;
+  --ink-soft:    #3d2b36;
+  --ink-muted:   #7a6570;
+  --cream:       #fdfaf8;
+  --white:       #ffffff;
+  --border:      rgba(14,8,16,0.08);
+  --border-rose: rgba(232,38,94,0.2);
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+
+  --nav-h: 72px;
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 36px;
+
+  --shadow-sm: 0 2px 12px rgba(14,8,16,0.06);
+  --shadow-md: 0 8px 32px rgba(14,8,16,0.10);
+  --shadow-lg: 0 20px 60px rgba(14,8,16,0.14);
+  --shadow-rose: 0 12px 40px rgba(232,38,94,0.22);
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: var(--font-body); }
+
+/* ============================================================
+   UTILITY
+   ============================================================ */
+.container { width: 90%; max-width: 1200px; margin: auto; }
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rose);
+  padding: 5px 14px;
+  background: var(--rose-muted);
+  border-radius: 30px;
+  margin-bottom: 18px;
+}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.nav-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: var(--nav-h);
+  background: rgba(253,250,248,0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+  transition: box-shadow 0.3s;
+}
+.nav-header.scrolled { box-shadow: var(--shadow-md); }
+
+.nav-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.nav-logo img { height: 42px; width: auto; }
+.nav-logo-text {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+}
+.nav-logo-text span { color: var(--rose); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+}
+.nav-links li { position: relative; }
+
+.nav-links a,
+.nav-drop-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  padding: 8px 14px;
+  border-radius: var(--r-sm);
+  border: none;
+  background: none;
+  font-family: var(--font-body);
+  transition: background 0.2s, color 0.2s;
+}
+.nav-links a:hover,
+.nav-drop-btn:hover,
+.nav-links a.active {
+  background: var(--rose-muted);
+  color: var(--rose);
+}
+.nav-links a.active { font-weight: 600; }
+
+.nav-chevron {
+  width: 13px; height: 13px;
+  transition: transform 0.25s;
+}
+.nav-drop.open .nav-chevron { transform: rotate(180deg); }
+
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 190px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.nav-drop:hover .nav-dropdown,
+.nav-drop.open .nav-dropdown {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.nav-dropdown a {
+  font-size: 14px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: var(--ink-soft);
+}
+.nav-dropdown a:hover { background: var(--rose-muted); color: var(--rose); }
+
+.nav-cta {
+  padding: 10px 22px;
+  background: var(--rose);
+  color: whitesmoke;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 14px;
+  margin-left: 10px;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s !important;
+  box-shadow: 0 4px 16px rgba(232,38,94,0.3);
+}
+.nav-cta:hover {
+  background: #c91f52 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: var(--shadow-rose) !important;
+}
+
+/* Hamburger */
+.nav-burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 42px; height: 42px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  border-radius: var(--r-sm);
+  padding: 0;
+  transition: background 0.2s;
+}
+.nav-burger span {
+  display: block;
+  width: 18px; height: 2px;
+  background: var(--ink);
+  border-radius: 2px;
+  transition: transform 0.28s, opacity 0.28s;
+  transform-origin: center;
+}
+.nav-burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-burger.open span:nth-child(2) { opacity: 0; }
+.nav-burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile nav */
+@media (max-width: 768px) {
+  .nav-burger { display: flex; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: var(--nav-h);
+    left: 0; right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px 20px;
+    gap: 2px;
+    box-shadow: var(--shadow-md);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a, .nav-drop-btn {
+    padding: 13px 16px;
+    font-size: 15px;
+    border-radius: var(--r-sm);
+    justify-content: space-between;
+  }
+  .nav-drop { width: 100%; }
+  .nav-dropdown {
+    position: static;
+    opacity: 1; transform: none;
+    pointer-events: none;
+    box-shadow: none;
+    border: none;
+    background: rgba(232,38,94,0.04);
+    border-radius: var(--r-sm);
+    margin: 3px 0 6px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    padding: 0 6px;
+  }
+  .nav-drop.open .nav-dropdown { pointer-events: auto; max-height: 300px; padding: 6px; }
+  .nav-cta { margin: 8px 0 4px; border-radius: var(--r-sm) !important; text-align: center; justify-content: center; }
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  position: relative;
+  min-height: calc(100vh - var(--nav-h));
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.hero-img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.18;
+}
+.hero-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+  105deg,
+  rgba(253, 250, 248, 0.8) 40%,
+  hsla(20, 4%, 84%, 0.65) 100%
+);
+}
+
+.hero-body {
+  position: relative;
+  z-index: 1;
+  padding: 100px 0 80px;
+}
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--rose);
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.1s forwards;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--ink);
+  max-width: 700px;
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.25s forwards;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--rose);
+}
+.hero-desc {
+  font-size: 17px;
+  color: var(--ink-muted);
+  max-width: 520px;
+  line-height: 1.9;
+  margin-bottom: 40px;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.4s forwards;
+}
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.55s forwards;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 15px 32px;
+  background: var(--rose);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 50px;
+  border: none;
+  box-shadow: var(--shadow-rose);
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+.btn-primary:hover { background: #c91f52; transform: translateY(-2px); box-shadow: 0 18px 50px rgba(232,38,94,0.3); }
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 15px 32px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 50px;
+  border: 1.5px solid var(--border);
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+}
+.btn-outline:hover { border-color: var(--rose); color: var(--rose); transform: translateY(-2px); background: var(--rose-muted); }
+
+.hero-stats {
+  display: flex;
+  gap: 48px;
+  margin-top: 60px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.7s forwards;
+}
+.hero-stat-num {
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--rose);
+  line-height: 1;
+}
+.hero-stat-lbl {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-top: 4px;
+}
+.hero-stat-divider {
+  width: 1px;
+  height: 48px;
+  background: var(--border);
+  align-self: center;
+}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+.about {
+  padding: 120px 0;
+  background: var(--white);
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.about-img-wrap {
+  position: relative;
+}
+.about-img-frame {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.about-img-frame img {
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.about-img-frame:hover img { transform: scale(1.04); }
+.about-accent {
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  background: var(--rose-muted);
+  z-index: -1;
+}
+.about-content h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+.about-content p {
+  font-size: 16px;
+  color: var(--ink-muted);
+  line-height: 1.9;
+  margin-bottom: 16px;
+}
+.about-pillars {
+  display: flex;
+  gap: 12px;
+  margin: 28px 0;
+  flex-wrap: wrap;
+}
+.pillar {
+  padding: 8px 16px;
+  background: var(--rose-muted);
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--rose);
+}
+
+/* ============================================================
+   PROGRAMS
+   ============================================================ */
+.programs {
+  padding: 120px 0;
+  background: var(--rose-pale);
+}
+.section-header {
+  margin-bottom: 64px;
+}
+.section-header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+.section-header p {
+  font-size: 16px;
+  color: var(--ink-muted);
+  max-width: 560px;
+  line-height: 1.85;
+}
+
+.programs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.prog-card {
+  background: var(--white);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.prog-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.prog-card-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+.prog-card:hover .prog-card-img { transform: scale(1.04); }
+.prog-card-body { padding: 22px; }
+.prog-card-body h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.prog-card-body p {
+  font-size: 14px;
+  color: var(--ink-muted);
+  line-height: 1.75;
+  margin-bottom: 18px;
+}
+.prog-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--rose);
+  border-bottom: 1.5px solid var(--border-rose);
+  padding-bottom: 2px;
+  transition: gap 0.2s, border-color 0.2s;
+}
+.prog-link:hover { gap: 10px; border-color: var(--rose); }
+
+/* ============================================================
+   IMPACT
+   ============================================================ */
+.impact {
+  padding: 120px 0;
+  background: var(--ink);
+  position: relative;
+  overflow: hidden;
+}
+.impact::before {
+  content: "";
+  position: absolute;
+  top: -200px; right: -200px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(232,38,94,0.18), transparent 70%);
+}
+.impact::after {
+  content: "";
+  position: absolute;
+  bottom: -200px; left: -200px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(232,38,94,0.12), transparent 70%);
+}
+.impact-inner { position: relative; z-index: 1; }
+.impact .section-header h2 { color: var(--white); }
+.impact .section-header p { color: rgba(255,255,255,0.5); }
+.impact .tag { background: rgba(232,38,94,0.2); color: #ff7aaa; }
+
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.impact-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--r-lg);
+  padding: 36px 30px;
+  transition: background 0.3s, border-color 0.3s, transform 0.3s;
+}
+.impact-card:hover {
+  background: rgba(232,38,94,0.08);
+  border-color: rgba(232,38,94,0.3);
+  transform: translateY(-4px);
+}
+.impact-num {
+  font-family: var(--font-display);
+  font-size: 54px;
+  font-weight: 700;
+  color: var(--rose-light);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.impact-lbl {
+  font-size: 15px;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 20px;
+}
+.impact-bar-track {
+  height: 4px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.impact-bar-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--rose), var(--rose-light));
+  border-radius: 4px;
+  transition: width 1.8s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ============================================================
+   DONATE
+   ============================================================ */
+.donate {
+  padding: 120px 0;
+  background: var(--cream);
+}
+.donate .section-header h2 { color: var(--ink); }
+
+.donate-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.donate-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.3s, transform 0.3s, border-color 0.3s;
+}
+.donate-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-5px);
+  border-color: var(--border-rose);
+}
+.donate-card-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  background: var(--rose-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.donate-card-icon svg { width: 22px; height: 22px; stroke: var(--rose); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.donate-card h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.donate-card p {
+  font-size: 14px;
+  color: var(--ink-muted);
+  line-height: 1.75;
+  flex: 1;
+  margin-bottom: 24px;
+}
+.donate-progress-track {
+  height: 6px;
+  background: var(--rose-pale);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.donate-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--rose), var(--rose-light));
+  border-radius: 6px;
+  transition: width 1.4s ease;
+}
+.donate-pct {
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-bottom: 20px;
+}
+.btn-donate {
+  padding: 12px 24px;
+  background: var(--rose);
+  color: var(--white);
+  border: none;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.15s;
+  box-shadow: 0 4px 16px rgba(232,38,94,0.25);
+}
+.btn-donate:hover { background: #c91f52; transform: translateY(-1px); }
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(14,8,16,0.6);
+  backdrop-filter: blur(8px);
+  z-index: 9000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.open { display: flex; }
+.modal-box {
+  background: var(--white);
+  border-radius: var(--r-xl);
+  width: 100%;
+  max-width: 480px;
+  padding: 40px;
+  position: relative;
+  box-shadow: var(--shadow-lg);
+  animation: modalIn 0.35s cubic-bezier(0.4,0,0.2,1) both;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.94) translateY(16px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0); }
+}
+.modal-close {
+  position: absolute;
+  top: 18px; right: 18px;
+  width: 32px; height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: none;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; color: var(--ink-muted);
+  transition: background 0.2s, color 0.2s;
+}
+.modal-close:hover { background: var(--rose-muted); color: var(--rose); }
+.modal-title-tag { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--rose); font-weight: 600; margin-bottom: 6px; }
+.modal-box h2 { font-family: var(--font-display); font-size: 26px; font-weight: 700; color: var(--ink); margin-bottom: 24px; }
+
+.form-field { margin-bottom: 14px; }
+.form-field label { display: block; font-size: 12px; font-weight: 600; color: var(--ink-muted); margin-bottom: 5px; letter-spacing: 0.04em; text-transform: uppercase; }
+.form-field input,
+.form-field select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-sm);
+  font-size: 14px;
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--ink);
+  transition: border-color 0.2s;
+  outline: none;
+}
+.form-field input:focus,
+.form-field select:focus { border-color: var(--rose); background: var(--white); }
+
+.pay-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.pay-tab {
+  flex: 1;
+  padding: 10px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-sm);
+  background: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  transition: all 0.2s;
+}
+.pay-tab.active {
+  border-color: var(--rose);
+  background: var(--rose-muted);
+  color: var(--rose);
+}
+.pay-form { display: none; }
+.pay-form.active { display: block; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.btn-pay {
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px;
+  background: var(--rose);
+  color: var(--white);
+  border: none;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: var(--shadow-rose);
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-pay:hover { background: #c91f52; transform: translateY(-1px); }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  background: var(--ink);
+  color: var(--white);
+  padding: 80px 0 0;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1.5fr;
+  gap: 60px;
+  padding-bottom: 60px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.footer-brand-name {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.footer-brand-name span { color: var(--rose); }
+.footer-brand-desc {
+  font-size: 14px;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.8;
+  max-width: 240px;
+}
+.footer-socials {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+}
+.social-btn {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.5);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.social-btn:hover { background: var(--rose); color: var(--white); border-color: var(--rose); }
+
+.footer-col h4 {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+.footer-col a {
+  display: block;
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 10px;
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--rose-light); }
+
+.footer-form { display: flex; flex-direction: column; gap: 10px; }
+.footer-form input,
+.footer-form select,
+.footer-form textarea {
+  padding: 11px 14px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--r-sm);
+  background: rgba(255,255,255,0.05);
+  color: var(--white);
+  font-size: 13px;
+  font-family: var(--font-body);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.footer-form input::placeholder,
+.footer-form textarea::placeholder { color: rgba(255,255,255,0.3); }
+.footer-form input:focus,
+.footer-form select:focus,
+.footer-form textarea:focus { border-color: var(--rose); }
+.footer-form select option { background: var(--ink); }
+.footer-form textarea { resize: none; }
+.footer-form button {
+  padding: 12px;
+  background: var(--rose);
+  color: var(--white);
+  border: none;
+  border-radius: var(--r-sm);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font-body);
+  transition: background 0.2s;
+}
+.footer-form button:hover { background: #c91f52; }
+.form-msg { font-size: 13px; color: rgba(255,255,255,0.4); }
+
+.footer-bottom {
+  padding: 20px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.footer-bottom p { font-size: 13px; color: rgba(255,255,255,0.3); }
+.footer-bottom strong { color: rgba(255,255,255,0.5); }
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: 0.1s; }
+.reveal-d2 { transition-delay: 0.2s; }
+.reveal-d3 { transition-delay: 0.3s; }
+.reveal-d4 { transition-delay: 0.4s; }
+.reveal-d5 { transition-delay: 0.5s; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1000px) {
+  .programs-grid { grid-template-columns: repeat(2,1fr); }
+  .impact-grid   { grid-template-columns: repeat(2,1fr); }
+  .donate-grid   { grid-template-columns: repeat(2,1fr); }
+  .footer-grid   { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .about-grid    { grid-template-columns: 1fr; gap: 40px; }
+  .programs-grid { grid-template-columns: 1fr; }
+  .impact-grid   { grid-template-columns: 1fr; }
+  .donate-grid   { grid-template-columns: 1fr; }
+  .footer-grid   { grid-template-columns: 1fr; gap: 40px; }
+  .hero-stats    { gap: 28px; }
+  .hero-stat-divider { display: none; }
+  .hero-actions  { flex-direction: column; }
+  .about-accent  { display: none; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVBAR
+     ============================================================ -->
+<header class="nav-header" id="navHeader">
+  <div class="container nav-inner">
+
+    <a href="index.html" class="nav-logo">
+      <img src="binti logo.jpg" alt="BintiCare"
+           onerror="this.style.display='none'">
+      <span class="nav-logo-text">Binti<span>Care</span></span>
+    </a>
+
+    <button class="nav-burger" id="navBurger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">Home</a></li>
+
+      <li class="nav-drop" id="nd1">
+        <button class="nav-drop-btn" onclick="navDD('nd1')">
+          Who We Are
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="nav-dropdown">
+          <a href="About.html">About Us</a>
+          <a href="team.html">Our Team</a>
+          <a href="partners.html">Our Partners</a>
+        </div>
+      </li>
+
+      <li class="nav-drop" id="nd2">
+        <button class="nav-drop-btn" onclick="navDD('nd2')">
+          What We Do
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="nav-dropdown">
+          <a href="#programs">Our Programs</a>
+          <a href="gallery.html">Our Gallery</a>
+        </div>
+      </li>
+
+      <li><a href="news.html">News</a></li>
+      <li><a href="#donate" class="nav-cta">Support Us</a></li>
+    </ul>
+
+  </div>
+</header>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero">
+  <div class="hero-img">
+    <img src="https://scontent.fnbo19-1.fna.fbcdn.net/v/t39.30808-6/486027893_693915976300517_4996054068734292054_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeGqH2ZxXNf45K33y8ZsPk139-iP7Gj0aZn36I_saPRpmTs_kXkEFgMoRpkVqf5W1y2WcJ6pJtBXUMBCXbhnu3Gw&_nc_ohc=qhrcI6tcPfgQ7kNvwHUSpvt&_nc_oc=AdqkmnX7GQYqS6LVgI1v0pnsYIo9_jkCpzXQ_P7Mil-kmSwE4Ebm0_SL1KZiYO7f6JhPGnCNdk6osXfPPmSafUQj&_nc_zt=23&_nc_ht=scontent.fnbo19-1.fna&_nc_gid=wCAuPSSf2dhIZazmTrNvHQ&_nc_ss=7a3a8&oh=00_Af1tobOcCQUyj6iscLBGBes8TpP820huEcOYEADsyURRbw&oe=69D300BE" alt="Girls Empowerment">
+  </div>
+
+  <div class="container hero-body">
+    <p class="hero-eyebrow">Empowering Girls &mdash; Transforming Futures</p>
+    <h1>Creating Dignity,<br><em>Purpose</em> &amp; Belonging</h1>
+    <p class="hero-desc">We are creating a future where all women and girls have the tools and the power to reach their full potential and the opportunity to thrive</p>
+
+    <div class="hero-actions">
+      <a href="#donate" class="btn-primary">
+        Donate Now
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a href="#programs" class="btn-outline">See Our Programs</a>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">78,672+</div>
+        <div class="hero-stat-lbl">Girls Empowered</div>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div>
+        <div class="hero-stat-num">25+</div>
+        <div class="hero-stat-lbl">Communities</div>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div>
+        <div class="hero-stat-num">17+</div>
+        <div class="hero-stat-lbl">Active Volunteers</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT
+     ============================================================ -->
+<section id="about" class="about">
+  <div class="container">
+    <div class="about-grid">
+
+      <div class="about-img-wrap reveal">
+        <div class="about-img-frame">
+          <img src="https://scontent.fnuu2-1.fna.fbcdn.net/v/t39.30808-6/572469844_864189882606458_1314605919614749577_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeGWZ4ehxYAAmVXVMdQGM6v_xEHJ2ysUpbzEQcnbKxSlvKV5Q2gXv29vyMMCp6gAHlIA8navnL4vSx0T1QJhh4Eu&_nc_ohc=0_kj-sdrmBoQ7kNvwEmLBy0&_nc_oc=Adp6gkwcnr6AgzWUpbtIkWAZZC2i8FWYYDRbzpAAdTbb6vvMxsSHXpo0C3PpG2cTFuc&_nc_pt=5&_nc_zt=23&_nc_ht=scontent.fnuu2-1.fna&_nc_gid=6uPZnvcy71zqBBhw4ZiLsQ&_nc_ss=7a3a8&oh=00_Af2iplJYyV6f9simyw_1gxa0oHycfHv38jVXO8EVSZ_lgA&oe=69D52BC2" alt="About BintiCare">
+        </div>
+        <div class="about-accent"></div>
+      </div>
+
+      <div class="about-content">
+        <span class="tag reveal">Who We Are</span>
+        <h2 class="reveal reveal-d1">Creating Dignity,<br>Purpose &amp; Belonging</h2>
+        <p class="reveal reveal-d2"><strong>BintiCare Foundation</strong> is a non-profit organisation dedicated to empowering girls and young women through education, dignity, and opportunity. We believe that when girls are supported, entire communities thrive.</p>
+        <p class="reveal reveal-d2">Our programs focus on education, health, and mentorship — equipping girls with the tools they need to build confident, independent, and meaningful lives.</p>
+        <div class="about-pillars reveal reveal-d3">
+          <span class="pillar">Education</span>
+          <span class="pillar">Health</span>
+          <span class="pillar">Mentorship</span>
+          <span class="pillar">Nutrition</span>
+        </div>
+        <a href="About.html" class="btn-primary reveal reveal-d4" style="display:inline-flex">
+          Learn More
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROGRAMS
+     ============================================================ -->
+<section id="programs" class="programs">
+  <div class="container">
+    <div class="section-header">
+      <span class="tag reveal">Our Work</span>
+      <h2 class="reveal reveal-d1">Programs That<br>Create Real Impact</h2>
+      <p class="reveal reveal-d2">We design and deliver programs that empower girls and young women through education, mentorship, health awareness, and life skills development.</p>
+    </div>
+
+    <div class="programs-grid">
+
+      <div class="prog-card reveal">
+        <img class="prog-card-img" src="https://scontent.fnbo19-1.fna.fbcdn.net/v/t39.30808-6/600334314_1298258278984284_4382419114012999835_n.jpg?stp=dst-jpg_s552x414_tt6&_nc_cat=100&ccb=1-7&_nc_sid=a934a8&_nc_eui2=AeGClqcHXhYswAAc2Ve8O8O0ptrSwfMekeum2tLB8x6R6_Gv2CxqGQxp_w8PhvauO3IHImB6qCy0G8JWZDpb8ac-&_nc_ohc=tWuPOP8Sio4Q7kNvwFq1wA7&_nc_oc=Adr8xw2eEKTXjBMopVAzGP_XpfJp_-1kBgHUucVf6yKmeOMFYWEMd13t96WmFJvQzUFKc0YUcPDUt7cvme1SB41W&_nc_zt=23&_nc_ht=scontent.fnbo19-1.fna&_nc_gid=jX7QiMgPhZqCOV2mZ23CYg&_nc_ss=7a3a8&oh=00_Af30lqLK-oVFsHsACEfNWa3XopXeLMkqKvGoQXitH2uygQ&oe=69D4521B" alt="Uniform A Child">
+        <div class="prog-card-body">
+          <h3>Uniform A Child</h3>
+          <p>Removing barriers to education by providing uniforms that help girls attend school with confidence and dignity.</p>
+          <a href="uniform.html" class="prog-link">Learn More →</a>
+        </div>
+      </div>
+
+      <div class="prog-card reveal reveal-d1">
+        <img class="prog-card-img" src="https://scontent.fnbo19-1.fna.fbcdn.net/v/t39.30808-6/616179509_1324639099679535_4443762966281425013_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeHpsHHecw1oyF7B6XrvnmBPNU3lxdMvmUU1TeXF0y-ZRVzJs6_uaG2XrOKwlOb467F0mR6m-QFhsKK821MDjHe9&_nc_ohc=jXHnDt0GnokQ7kNvwFflIRZ&_nc_oc=AdqzKN5TOCuFZGLnN-HvmPZc-GVEY-lQe-qMZ7tuxtB28mfFbx0ax23808l_POaXiBotwBXPhIiC4hBFac3bHVfP&_nc_zt=23&_nc_ht=scontent.fnbo19-1.fna&_nc_gid=2nu-TXZ0UBOSYygOFRqd1Q&_nc_ss=7a3a8&oh=00_Af3lJXQErLmdq-eTBeCEVX9KAvkZwMjfmPKwhN5cDM-ApQ&oe=69D46CC8" alt="Lishe Kwa Mtoto">
+        <div class="prog-card-body">
+          <h3>Lishe Kwa Mtoto</h3>
+          <p>Ensuring children have access to proper nutrition for healthier development and stronger academic performance.</p>
+          <a href="https://lishekwamtotokenya.org/" class="prog-link">Learn More →</a>
+        </div>
+      </div>
+
+      <div class="prog-card reveal reveal-d2">
+        <img class="prog-card-img" src="https://scontent.fnbo19-2.fna.fbcdn.net/v/t39.30808-6/589886930_889224206769692_5637840360485389138_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=127cfc&_nc_ohc=SPmYiGGTWckQ7kNvwHx8JC5&_nc_oc=AdoCR7nsM5vkh64mD4oan8dWF3J3YKBXIAzKa_n8BCuEEXb6raWLxdv-QCztsoRz0Is3wRd9YFNHrtc7Iqu15kKZ&_nc_zt=23&_nc_ht=scontent.fnbo19-2.fna&_nc_gid=a92xGmKTdOp2ROFWwLcE8A&_nc_ss=7a3a8&oh=00_Af0I4t5nGXXAAE2amGsY7k3LRvvKPYQUL9WydK4qeIxZrQ&oe=69D45C4C" alt="Pad Training">
+        <div class="prog-card-body">
+          <h3>Pad Training</h3>
+          <p>Providing menstrual health education and resources so girls never have to miss school again.</p>
+          <a href="#" class="prog-link">Learn More →</a>
+        </div>
+      </div>
+
+      <div class="prog-card reveal reveal-d1">
+        <img class="prog-card-img" src="https://scontent.fnbo19-1.fna.fbcdn.net/v/t39.30808-6/653149222_910020845262513_1141466743280604512_n.jpg?stp=dst-jpg_p960x960_tt6&_nc_cat=107&ccb=1-7&_nc_sid=7b2446&_nc_ohc=JN5mVXw4RgMQ7kNvwEpVYZq&_nc_oc=AdqIiN1KEc6AZrTDFP6sjYt6RMpGxkQkqy_3cXX9StMnj606igLneIW2yUWSPJH0oG55rd7EjRQsW_DcAALOr1fY&_nc_zt=23&_nc_ht=scontent.fnbo19-1.fna&_nc_gid=EDbjpHJr0_FhMJf1qOQedQ&_nc_ss=7a3a8&oh=00_Af0eSdd_WzeVmcC_HMpk_hI9HVBDLEsy06KEqlyTRygUPw&oe=69D4582D" alt="Education Support">
+        <div class="prog-card-body">
+          <h3>Education Support</h3>
+          <p>Funding school fees, books, and learning materials to keep every girl in the classroom.</p>
+          <a href="#" class="prog-link">Learn More →</a>
+        </div>
+      </div>
+
+      <div class="prog-card reveal reveal-d2">
+        <img class="prog-card-img" src="https://scontent.fnbo19-1.fna.fbcdn.net/v/t39.30808-6/518342308_782691474089633_6276446733781745099_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=13d280&_nc_ohc=T0VvPSWNEsgQ7kNvwE8aZ4B&_nc_oc=AdqYRMVsM1W9gsG_MPNtekiGo08u6BcWl-jipPk75bz2Lfyl_KbeTBYWSSLoHT-DoBE&_nc_zt=23&_nc_ht=scontent.fnbo19-1.fna&_nc_gid=KCxOgtXR9I0ftFHOItxBtQ&_nc_ss=7a3a8&oh=00_Af0n5rq9ztgVlcY66gmXj2Q5bJGsnw0Pqrj1yp38In2Uiw&oe=69D30AFD" alt="Mentorship Training">
+        <div class="prog-card-body">
+          <h3>Mentorship Training</h3>
+          <p>Guiding girls through structured mentorship to build confidence, leadership, and life skills.</p>
+          <a href="#" class="prog-link">Learn More →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     IMPACT
+     ============================================================ -->
+<section id="impact" class="impact">
+  <div class="container impact-inner">
+    <div class="section-header">
+      <span class="tag reveal">Our Impact</span>
+      <h2 class="reveal reveal-d1">Measurable change<br>in communities</h2>
+      <p class="reveal reveal-d2">Through our programs, we continue to reach and transform lives, creating lasting impact for girls and young women across Kenya.</p>
+    </div>
+
+    <div class="impact-grid" id="impactGrid">
+      <div class="impact-card reveal">
+        <div class="impact-num counter" data-target="15000">0</div>
+        <div class="impact-lbl">Girls Empowered</div>
+        <div class="impact-bar-track"><div class="impact-bar-fill" data-w="85"></div></div>
+      </div>
+      <div class="impact-card reveal reveal-d1">
+        <div class="impact-num counter" data-target="20">0</div>
+        <div class="impact-lbl">Communities Reached</div>
+        <div class="impact-bar-track"><div class="impact-bar-fill" data-w="65"></div></div>
+      </div>
+      <div class="impact-card reveal reveal-d2">
+        <div class="impact-num counter" data-target="50">0</div>
+        <div class="impact-lbl">Active Volunteers</div>
+        <div class="impact-bar-track"><div class="impact-bar-fill" data-w="75"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     DONATE
+     ============================================================ -->
+<section id="donate" class="donate">
+  <div class="container">
+    <div class="section-header">
+      <span class="tag reveal">Make an Impact</span>
+      <h2 class="reveal reveal-d1">Change a Life Today</h2>
+      <p class="reveal reveal-d2">Your kindness opens doors to education, health, and hope for girls building a brighter future.</p>
+    </div>
+
+    <div class="donate-grid">
+
+      <div class="donate-card reveal">
+        <div class="donate-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <h3>Uniform A Child</h3>
+        <p>Remove barriers so girls can attend school with confidence every single day.</p>
+        <div class="donate-progress-track"><div class="donate-progress-fill" style="width:65%"></div></div>
+        <div class="donate-pct">65% of goal reached</div>
+        <button class="btn-donate" data-cause="Uniform A Child">Donate Now</button>
+      </div>
+
+      <div class="donate-card reveal reveal-d1">
+        <div class="donate-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <h3>Education Support</h3>
+        <p>Fund school fees, books, and materials that keep children learning and dreaming.</p>
+        <div class="donate-progress-track"><div class="donate-progress-fill" style="width:40%"></div></div>
+        <div class="donate-pct">40% of goal reached</div>
+        <button class="btn-donate" data-cause="Education Support">Donate Now</button>
+      </div>
+
+      <div class="donate-card reveal reveal-d2">
+        <div class="donate-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <h3>Nutrition &amp; Care</h3>
+        <p>Provide daily meals, hygiene kits, and essentials to nurture growing girls.</p>
+        <div class="donate-progress-track"><div class="donate-progress-fill" style="width:75%"></div></div>
+        <div class="donate-pct">75% of goal reached</div>
+        <button class="btn-donate" data-cause="Nutrition &amp; Care">Donate Now</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     DONATION MODAL
+     ============================================================ -->
+<div class="modal-overlay" id="donateModal">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose">&times;</button>
+    <p class="modal-title-tag">Secure Donation</p>
+    <h2 id="modalCause">Uniform A Child</h2>
+
+    <div class="form-field">
+      <label>Currency</label>
+      <select id="modalCurrency">
+        <option value="KES">KES — Kenyan Shilling</option>
+        <option value="USD">USD — US Dollar</option>
+        <option value="EUR">EUR — Euro</option>
+        <option value="GBP">GBP — British Pound</option>
+      </select>
+    </div>
+    <div class="form-field">
+      <label>Amount</label>
+      <input type="number" id="modalAmount" placeholder="Enter amount (KES)" min="1">
+    </div>
+
+    <div class="pay-tabs">
+      <button class="pay-tab active" data-method="card">Card</button>
+      <button class="pay-tab" data-method="mpesa">M-Pesa</button>
+      <button class="pay-tab" data-method="paypal">PayPal</button>
+    </div>
+
+    <div class="pay-form active" id="payCard">
+      <div class="form-field"><label>Card Number</label><input type="text" placeholder="1234 5678 9012 3456" maxlength="19" id="cardNum"></div>
+      <div class="form-field"><label>Cardholder Name</label><input type="text" placeholder="Full name on card"></div>
+      <div class="form-row">
+        <div class="form-field"><label>Expiry</label><input type="text" placeholder="MM / YY" maxlength="7"></div>
+        <div class="form-field"><label>CVC</label><input type="text" placeholder="123" maxlength="3"></div>
+      </div>
+    </div>
+    <div class="pay-form" id="payMpesa">
+      <div class="form-field"><label>M-Pesa Phone</label><input type="tel" placeholder="2547XXXXXXXX"></div>
+    </div>
+    <div class="pay-form" id="payPaypal">
+      <div class="form-field"><label>PayPal Email</label><input type="email" placeholder="you@example.com"></div>
+    </div>
+
+    <button class="btn-pay" id="btnPay">Complete Donation</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <div>
+        <div class="footer-brand-name">Binti<span>Care</span></div>
+        <p class="footer-brand-desc">Empowering girls through education, dignity, mentorship, and opportunity since 2019.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn">Fb</a>
+          <a href="#" class="social-btn">Ig</a>
+          <a href="#" class="social-btn">X</a>
+          <a href="#" class="social-btn">Yt</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#about">About Us</a>
+        <a href="#programs">Programs</a>
+        <a href="#impact">Our Impact</a>
+        <a href="#donate">Donate</a>
+        <a href="news.html">News</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <form class="footer-form" id="contactForm">
+          <input type="text" name="name" placeholder="Full name" required>
+          <input type="email" name="email" placeholder="Email address" required>
+          <select name="interest" required>
+            <option value="">I am interested in…</option>
+            <option>Volunteering</option>
+            <option>Donations</option>
+            <option>Partnership</option>
+            <option>General Inquiry</option>
+          </select>
+          <textarea name="message" rows="3" placeholder="Your message…" required></textarea>
+          <button type="submit">Send Message</button>
+          <p class="form-msg" id="formMsg"></p>
+        </form>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 BintiCare Foundation. All Rights Reserved.</p>
+      <p>Developed by <strong>Baba Nile Digital Africa</strong></p>
+    </div>
+  </div>
+</footer>
+
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+/* ============================================================
+   NAV
+   ============================================================ */
+const burger   = document.getElementById('navBurger');
+const navLinks = document.getElementById('navLinks');
+const header   = document.getElementById('navHeader');
+
+burger.addEventListener('click', () => {
+  burger.classList.toggle('open');
+  navLinks.classList.toggle('open');
+});
+
+function navDD(id) {
+  const dd = document.getElementById(id);
+  if (window.innerWidth <= 768) {
+    document.querySelectorAll('.nav-drop').forEach(d => { if (d.id !== id) d.classList.remove('open'); });
+    dd.classList.toggle('open');
+  }
+}
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('.nav-drop') && window.innerWidth > 768)
+    document.querySelectorAll('.nav-drop').forEach(d => d.classList.remove('open'));
+  if (!e.target.closest('.nav-header') && window.innerWidth <= 768) {
+    navLinks.classList.remove('open');
+    burger.classList.remove('open');
+    document.querySelectorAll('.nav-drop').forEach(d => d.classList.remove('open'));
+  }
+});
+
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+const revealEls = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); }});
+}, { threshold: 0.12 });
+revealEls.forEach(el => revealObs.observe(el));
+
+/* ============================================================
+   IMPACT COUNTERS + BARS
+   ============================================================ */
+let impactDone = false;
+const impactObs = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting && !impactDone) {
+    impactDone = true;
+    document.querySelectorAll('.counter').forEach(el => {
+      const target = +el.dataset.target;
+      let cur = 0, step = target / 100;
+      const tick = () => {
+        cur = Math.min(cur + step, target);
+        el.textContent = Math.floor(cur).toLocaleString() + '+';
+        if (cur < target) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+    document.querySelectorAll('.impact-bar-fill').forEach(b => {
+      setTimeout(() => { b.style.width = b.dataset.w + '%'; }, 200);
+    });
+  }
+}, { threshold: 0.3 });
+const impactGrid = document.getElementById('impactGrid');
+if (impactGrid) impactObs.observe(impactGrid);
+
+/* ============================================================
+   DONATE MODAL
+   ============================================================ */
+const modal     = document.getElementById('donateModal');
+const modalClose = document.getElementById('modalClose');
+const modalCause = document.getElementById('modalCause');
+const modalCur  = document.getElementById('modalCurrency');
+const modalAmt  = document.getElementById('modalAmount');
+
+document.querySelectorAll('.btn-donate').forEach(btn => {
+  btn.addEventListener('click', () => {
+    modalCause.textContent = btn.dataset.cause;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+});
+
+function closeModal() {
+  modal.classList.remove('open');
+  document.body.style.overflow = '';
+}
+modalClose.addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+modalCur.addEventListener('change', () => {
+  modalAmt.placeholder = `Enter amount (${modalCur.value})`;
+});
+
+document.querySelectorAll('.pay-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.pay-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.pay-form').forEach(f => f.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('pay' + tab.dataset.method.charAt(0).toUpperCase() + tab.dataset.method.slice(1)).classList.add('active');
+  });
+});
+
+/* Card number formatter */
+const cardNumInput = document.getElementById('cardNum');
+if (cardNumInput) {
+  cardNumInput.addEventListener('input', e => {
+    e.target.value = e.target.value.replace(/\D/g,'').replace(/(.{4})/g,'$1 ').trim().slice(0,19);
+  });
+}
+
+document.getElementById('btnPay').addEventListener('click', () => {
+  const amt = modalAmt.value;
+  if (!amt || amt <= 0) { modalAmt.focus(); return; }
+  document.getElementById('btnPay').textContent = 'Processing…';
+  setTimeout(() => {
+    closeModal();
+    document.getElementById('btnPay').textContent = 'Complete Donation';
+    alert('Thank you for your generous donation to BintiCare Foundation! 💗');
+  }, 1600);
+});
+
+/* ============================================================
+   CONTACT FORM (EmailJS)
+   ============================================================ */
+emailjs.init('YOUR_PUBLIC_KEY');
+const contactForm = document.getElementById('contactForm');
+const formMsg = document.getElementById('formMsg');
+
+contactForm.addEventListener('submit', e => {
+  e.preventDefault();
+  formMsg.textContent = 'Sending…';
+  emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', contactForm)
+    .then(() => {
+      formMsg.textContent = 'Message sent — thank you!';
+      formMsg.style.color = '#4ade80';
+      contactForm.reset();
+    })
+    .catch(() => {
+      formMsg.textContent = 'Failed to send. Please try again.';
+      formMsg.style.color = '#f87171';
+    });
+});
+</script>
+
+</body>
+</html>

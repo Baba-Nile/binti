@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>News & Stories — BintiCare Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN TOKENS (identical to index & about)
+   ============================================================ */
+:root {
+  --rose:        #e8265e;
+  --rose-light:  #ff6b9d;
+  --rose-pale:   #fff0f5;
+  --rose-muted:  rgba(232,38,94,0.08);
+  --ink:         #0e0810;
+  --ink-soft:    #3d2b36;
+  --ink-muted:   #7a6570;
+  --cream:       #fdfaf8;
+  --white:       #ffffff;
+  --border:      rgba(14,8,16,0.08);
+  --border-rose: rgba(232,38,94,0.2);
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+
+  --nav-h: 72px;
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 36px;
+
+  --shadow-sm: 0 2px 12px rgba(14,8,16,0.06);
+  --shadow-md: 0 8px 32px rgba(14,8,16,0.10);
+  --shadow-lg: 0 20px 60px rgba(14,8,16,0.14);
+  --shadow-rose: 0 12px 40px rgba(232,38,94,0.22);
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: var(--font-body); }
+
+/* ============================================================
+   UTILITY
+   ============================================================ */
+.container { width: 90%; max-width: 1200px; margin: auto; }
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rose);
+  padding: 5px 14px;
+  background: var(--rose-muted);
+  border-radius: 30px;
+  margin-bottom: 18px;
+}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.nav-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: var(--nav-h);
+  background: rgba(253,250,248,0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+  transition: box-shadow 0.3s;
+}
+.nav-header.scrolled { box-shadow: var(--shadow-md); }
+.nav-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.nav-logo img { height: 42px; width: auto; }
+.nav-logo-text {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+}
+.nav-logo-text span { color: var(--rose); }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+}
+.nav-links li { position: relative; }
+.nav-links a,
+.nav-drop-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  padding: 8px 14px;
+  border-radius: var(--r-sm);
+  border: none;
+  background: none;
+  font-family: var(--font-body);
+  transition: background 0.2s, color 0.2s;
+}
+.nav-links a:hover,
+.nav-drop-btn:hover,
+.nav-links a.active {
+  background: var(--rose-muted);
+  color: var(--rose);
+}
+.nav-links a.active { font-weight: 600; }
+.nav-chevron { width: 13px; height: 13px; transition: transform 0.25s; }
+.nav-drop.open .nav-chevron { transform: rotate(180deg); }
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 190px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.nav-drop:hover .nav-dropdown,
+.nav-drop.open .nav-dropdown {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.nav-dropdown a {
+  font-size: 14px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: var(--ink-soft);
+}
+.nav-dropdown a:hover { background: var(--rose-muted); color: var(--rose); }
+.nav-cta {
+  padding: 10px 22px;
+  background: var(--rose);
+  color: var(--white) !important;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 14px;
+  margin-left: 10px;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s !important;
+  box-shadow: 0 4px 16px rgba(232,38,94,0.3);
+}
+.nav-cta:hover {
+  background: #c91f52 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: var(--shadow-rose) !important;
+}
+.nav-burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 42px; height: 42px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  border-radius: var(--r-sm);
+  padding: 0;
+  transition: background 0.2s;
+}
+.nav-burger span {
+  display: block;
+  width: 18px; height: 2px;
+  background: var(--ink);
+  border-radius: 2px;
+  transition: transform 0.28s, opacity 0.28s;
+  transform-origin: center;
+}
+.nav-burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-burger.open span:nth-child(2) { opacity: 0; }
+.nav-burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+@media (max-width: 768px) {
+  .nav-burger { display: flex; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: var(--nav-h);
+    left: 0; right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px 20px;
+    gap: 2px;
+    box-shadow: var(--shadow-md);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a, .nav-drop-btn {
+    padding: 13px 16px;
+    font-size: 15px;
+    border-radius: var(--r-sm);
+    justify-content: space-between;
+  }
+  .nav-drop { width: 100%; }
+  .nav-dropdown {
+    position: static;
+    opacity: 1; transform: none;
+    pointer-events: none;
+    box-shadow: none;
+    border: none;
+    background: rgba(232,38,94,0.04);
+    border-radius: var(--r-sm);
+    margin: 3px 0 6px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    padding: 0 6px;
+  }
+  .nav-drop.open .nav-dropdown { pointer-events: auto; max-height: 300px; padding: 6px; }
+  .nav-cta { margin: 8px 0 4px; border-radius: var(--r-sm) !important; text-align: center; justify-content: center; }
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 15px 32px;
+  background: var(--rose);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 50px;
+  border: none;
+  box-shadow: var(--shadow-rose);
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+.btn-primary:hover { background: #c91f52; transform: translateY(-2px); box-shadow: 0 18px 50px rgba(232,38,94,0.3); }
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 15px 32px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 50px;
+  border: 1.5px solid var(--border);
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+}
+.btn-outline:hover { border-color: var(--rose); color: var(--rose); transform: translateY(-2px); background: var(--rose-muted); }
+
+/* ============================================================
+   PAGE HERO
+   ============================================================ */
+.page-hero {
+  position: relative;
+  min-height: calc(60vh - var(--nav-h));
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--cream);
+}
+.page-hero-img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.page-hero-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0.18;
+}
+.page-hero-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+  105deg,
+  rgba(253, 250, 248, 0.8) 40%,
+  hsla(20, 4%, 84%, 0.65) 100%
+);
+}
+.page-hero-body {
+  position: relative;
+  z-index: 1;
+  padding: 90px 0 70px;
+}
+.page-hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--rose);
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.1s forwards;
+}
+.page-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--ink);
+  max-width: 700px;
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.25s forwards;
+}
+.page-hero h1 em { font-style: italic; color: var(--rose); }
+.page-hero-desc {
+  font-size: 17px;
+  color: var(--ink-muted);
+  max-width: 520px;
+  line-height: 1.9;
+  margin-bottom: 36px;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.4s forwards;
+}
+.page-hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.55s forwards;
+}
+
+/* ============================================================
+   NEWS LAYOUT
+   ============================================================ */
+.news-section {
+  padding: 100px 0;
+  background: var(--cream);
+}
+.news-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 60px;
+  align-items: start;
+}
+
+/* ============================================================
+   FEATURED ARTICLE
+   ============================================================ */
+.featured-article {
+  background: var(--white);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 40px;
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+.featured-article:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+.featured-article-img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.featured-article:hover .featured-article-img { transform: scale(1.03); }
+.featured-article-img-wrap { overflow: hidden; }
+.featured-article-body { padding: 32px; }
+.article-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.article-cat {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rose);
+  padding: 4px 12px;
+  background: var(--rose-muted);
+  border-radius: 30px;
+}
+.article-date {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+.featured-article-body h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+.featured-article-body p {
+  font-size: 15px;
+  color: var(--ink-muted);
+  line-height: 1.85;
+  margin-bottom: 22px;
+}
+.article-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--rose);
+  border-bottom: 1.5px solid var(--border-rose);
+  padding-bottom: 2px;
+  transition: gap 0.2s, border-color 0.2s;
+}
+.article-link:hover { gap: 10px; border-color: var(--rose); }
+
+/* ============================================================
+   NEWS GRID
+   ============================================================ */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.news-card {
+  background: var(--white);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.news-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.news-card-img-wrap { overflow: hidden; }
+.news-card-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.news-card:hover .news-card-img { transform: scale(1.05); }
+.news-card-body { padding: 20px; }
+.news-card-body h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 10px 0 8px;
+  line-height: 1.3;
+}
+.news-card-body p {
+  font-size: 13px;
+  color: var(--ink-muted);
+  line-height: 1.7;
+}
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+.news-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  position: sticky;
+  top: calc(var(--nav-h) + 24px);
+}
+.sidebar-block {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+.sidebar-block h4 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-search {
+  display: flex;
+  gap: 8px;
+}
+.sidebar-search input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-sm);
+  font-size: 14px;
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.sidebar-search input:focus { border-color: var(--rose); background: var(--white); }
+.sidebar-search button {
+  padding: 10px 16px;
+  background: var(--rose);
+  color: var(--white);
+  border: none;
+  border-radius: var(--r-sm);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+.sidebar-search button:hover { background: #c91f52; }
+.category-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.category-list li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-radius: var(--r-sm);
+  font-size: 14px;
+  color: var(--ink-soft);
+  transition: background 0.2s, color 0.2s;
+}
+.category-list li a:hover { background: var(--rose-muted); color: var(--rose); }
+.category-list li a span {
+  font-size: 12px;
+  color: var(--ink-muted);
+  background: var(--rose-muted);
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+.category-list li a:hover span { background: rgba(232,38,94,0.15); color: var(--rose); }
+.recent-posts { display: flex; flex-direction: column; gap: 16px; }
+.recent-post {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 10px;
+  border-radius: var(--r-sm);
+  transition: background 0.2s;
+}
+.recent-post:hover { background: var(--rose-muted); }
+.recent-post-img {
+  width: 60px; height: 60px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.recent-post-title {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+.recent-post-date {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.sidebar-donate {
+  background: var(--ink);
+  border-radius: var(--r-lg);
+  padding: 28px 24px;
+  text-align: center;
+}
+.sidebar-donate h4 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 10px;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.sidebar-donate p {
+  font-size: 13px;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+.sidebar-donate .btn-donate {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background: var(--rose);
+  color: var(--white);
+  border: none;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(232,38,94,0.35);
+  transition: background 0.2s, transform 0.15s;
+}
+.sidebar-donate .btn-donate:hover { background: #c91f52; transform: translateY(-1px); }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  background: var(--ink);
+  color: var(--white);
+  padding: 80px 0 0;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1.5fr;
+  gap: 60px;
+  padding-bottom: 60px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.footer-brand-name {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.footer-brand-name span { color: var(--rose); }
+.footer-brand-desc {
+  font-size: 14px;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.8;
+  max-width: 240px;
+}
+.footer-socials { display: flex; gap: 10px; margin-top: 24px; }
+.social-btn {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.5);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.social-btn:hover { background: var(--rose); color: var(--white); border-color: var(--rose); }
+.footer-col h4 {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+.footer-col a {
+  display: block;
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 10px;
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--rose-light); }
+.footer-form { display: flex; flex-direction: column; gap: 10px; }
+.footer-form input,
+.footer-form select,
+.footer-form textarea {
+  padding: 11px 14px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--r-sm);
+  background: rgba(255,255,255,0.05);
+  color: var(--white);
+  font-size: 13px;
+  font-family: var(--font-body);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.footer-form input::placeholder,
+.footer-form textarea::placeholder { color: rgba(255,255,255,0.3); }
+.footer-form input:focus,
+.footer-form select:focus,
+.footer-form textarea:focus { border-color: var(--rose); }
+.footer-form select option { background: var(--ink); }
+.footer-form textarea { resize: none; }
+.footer-form button {
+  padding: 12px;
+  background: var(--rose);
+  color: var(--white);
+  border: none;
+  border-radius: var(--r-sm);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font-body);
+  transition: background 0.2s;
+}
+.footer-form button:hover { background: #c91f52; }
+.form-msg { font-size: 13px; color: rgba(255,255,255,0.4); }
+.footer-bottom {
+  padding: 20px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.footer-bottom p { font-size: 13px; color: rgba(255,255,255,0.3); }
+.footer-bottom strong { color: rgba(255,255,255,0.5); }
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: 0.1s; }
+.reveal-d2 { transition-delay: 0.2s; }
+.reveal-d3 { transition-delay: 0.3s; }
+.reveal-d4 { transition-delay: 0.4s; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1024px) {
+  .news-layout { grid-template-columns: 1fr; }
+  .news-sidebar { position: static; }
+}
+@media (max-width: 768px) {
+  .news-grid       { grid-template-columns: 1fr; }
+  .footer-grid     { grid-template-columns: 1fr; gap: 40px; }
+  .footer-bottom   { flex-direction: column; text-align: center; }
+  .page-hero-actions { flex-direction: column; }
+  .featured-article-img { height: 240px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVBAR
+     ============================================================ -->
+<header class="nav-header" id="navHeader">
+  <div class="container nav-inner">
+
+    <a href="index.html" class="nav-logo">
+      <img src="binti logo.jpg" alt="BintiCare"
+           onerror="this.style.display='none'">
+      <span class="nav-logo-text">Binti<span>Care</span></span>
+    </a>
+
+    <button class="nav-burger" id="navBurger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+
+      <li class="nav-drop" id="nd1">
+        <button class="nav-drop-btn" onclick="navDD('nd1')">
+          Who We Are
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="nav-dropdown">
+          <a href="About.html">About Us</a>
+          <a href="team.html">Our Team</a>
+          <a href="partners.html">Our Partners</a>
+        </div>
+      </li>
+
+      <li class="nav-drop" id="nd2">
+        <button class="nav-drop-btn" onclick="navDD('nd2')">
+          What We Do
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="nav-dropdown">
+          <a href="index.html#programs">Our Programs</a>
+          <a href="gallery.html">Our Gallery</a>
+        </div>
+      </li>
+
+      <li><a href="news.html" class="active">News</a></li>
+      <li><a href="index.html#donate" class="nav-cta">Support Us</a></li>
+    </ul>
+
+  </div>
+</header>
+
+<!-- ============================================================
+     PAGE HERO
+     ============================================================ -->
+<section class="page-hero">
+  <div class="page-hero-img">
+    <img src="https://scontent.fnbo15-1.fna.fbcdn.net/v/t39.30808-6/596440549_900119522346827_849567478613709989_n.jpg?stp=cp6_dst-jpg_p960x960_tt6&_nc_cat=109&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeE0hivkQugvZQ9WwwqHjzO9VobL8n1Mbr1WhsvyfUxuvQaQxbLU71ZBk35aA0adqLEMovASEHhIDnPQDb9SoJxU&_nc_ohc=-WZ1CKVMrakQ7kNvwFp6fSp&_nc_oc=Ado_PCe6PYJpOEswYGUAfExci2FZIavVW4pRyrVTLDbH-1UlIKzIsOBt_lkfEgveQ5w&_nc_pt=5&_nc_zt=23&_nc_ht=scontent.fnbo15-1.fna&_nc_gid=jUXrjrjihqIVcp86WxGGzg&_nc_ss=7a3a8&oh=00_Af3KA7vpXov6RNH6r4m3Z1UKvdqeqOQ1CEld_GmcsV0xBw&oe=69D365DC" alt="BintiCare News">
+  </div>
+
+  <div class="container page-hero-body">
+    <p class="page-hero-eyebrow">Latest from BintiCare Foundation</p>
+    <h1>News &amp; <em>Stories</em></h1>
+    <p class="page-hero-desc">Stay updated with our programmes, impact stories, and community initiatives as we continue empowering girls across Kenya.</p>
+    <div class="page-hero-actions">
+      <a href="index.html#donate" class="btn-primary">
+        Donate Now
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a href="index.html" class="btn-outline">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Back to Home
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     NEWS SECTION
+     ============================================================ -->
+<section class="news-section">
+  <div class="container">
+    <div class="news-layout">
+
+      <!-- LEFT: Articles -->
+      <div>
+
+        <!-- FEATURED -->
+        <article class="featured-article reveal">
+          <div class="featured-article-img-wrap">
+            <img class="featured-article-img"
+              src="https://scontent.fnbo15-1.fna.fbcdn.net/v/t39.30808-6/621729911_928217679537011_930795371045951732_n.jpg?stp=dst-jpg_s1080x2048_tt6&_nc_cat=101&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeHyUM7SoBXWOvq2bx_V6axBsZLpm8VCFVWxkumbxUIVVeq9YQ1eRMC7hpcUFjeTsHMK3EU4UNnZxmIAyjb7T4Wj&_nc_ohc=DaH9RsAWthkQ7kNvwHCPiTt&_nc_oc=AdpMddCvR0H0oyWmenGE_Wlv08X9KGwTAK2wDvAY5VT6oL0MnNeYFs1eDimSCkWyp2E&_nc_pt=5&_nc_zt=23&_nc_ht=scontent.fnbo15-1.fna&_nc_gid=KZ22SF18k1Fjvk0bldDWMg&_nc_ss=7a3a8&oh=00_Af0LWturplsBL3Yp-9_Gx5dRjkQVkCL0MFoR0aZvMyHd-Q&oe=69D370D7"
+              alt="Empowering Girls Through Education">
+          </div>
+          <div class="featured-article-body">
+            <div class="article-meta">
+              <span class="article-cat">Outreach</span>
+              <span class="article-date">March 12, 2026</span>
+            </div>
+            <h2>Empowering Girls Through Education Programs</h2>
+            <p>BintiCare continues to expand access to education through targeted mentorship and school support initiatives across communities, helping young girls build brighter futures and unlock their full potential.</p>
+            <a href="#" class="article-link">Read Full Story →</a>
+          </div>
+        </article>
+
+        <!-- NEWS GRID -->
+        <div class="news-grid">
+
+          <article class="news-card reveal">
+            <div class="news-card-img-wrap">
+              <img class="news-card-img"
+                src="https://scontent.fnbo15-1.fna.fbcdn.net/v/t39.30808-6/617116660_925057259853053_646089834711078155_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeFSpgY8iyUuaTVVjTbcpqMtEG8ctWWy_ysQbxy1ZbL_KxV20-FKWsMet-hDMAGjkOgVzkJmK5sRREtC0ur_zumz&_nc_ohc=GgLa9SlLvZ8Q7kNvwHFEI7q&_nc_oc=AdqzsrM7KtPR4Lr43zsn3AOSVPyCl2z1cCUJYzLYrTR06pKM_N2BE6BwIXIRZ_O0Sas&_nc_pt=5&_nc_zt=23&_nc_ht=scontent.fnbo15-1.fna&_nc_gid=h6bTla5IH4uaB0Hs6I4I6Q&_nc_ss=7a3a8&oh=00_Af0nelAfONp2eeJhIZtMUCV0L84iGaKgB5aRjDVg-PkDDg&oe=69D3875F"
+                alt="Annual Girls Empowerment Summit">
+            </div>
+            <div class="news-card-body">
+              <div class="article-meta">
+                <span class="article-cat">Events</span>
+                <span class="article-date">Feb 28, 2026</span>
+              </div>
+              <h3>Annual Girls Empowerment Summit</h3>
+              <p>Bringing together young women leaders to inspire change and innovation across Kenya.</p>
+            </div>
+          </article>
+
+          <article class="news-card reveal reveal-d1">
+            <div class="news-card-img-wrap">
+              <img class="news-card-img"
+                src="https://scontent.fnbo15-1.fna.fbcdn.net/v/t39.30808-6/615871091_926779653014147_1581618522427530638_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeHpm_j2IrF3aimcYkoUxVxfSvSmrNP9645K9Kas0_3rjsybZKEWvVRQp4Vd6bVMyXbRNSDTJgGGhO_-11BaktrV&_nc_ohc=W95oHwTimTIQ7kNvwEG8dLZ&_nc_oc=AdrTgdFNjUI2wQ02lKGwZTkDcyk2l2-ufsnL6mwdUVlFraVLZ_EbqTVpg5CuM5JGmhw&_nc_pt=5&_nc_zt=23&_nc_ht=scontent.fnbo15-1.fna&_nc_gid=cRsBg4yagl8MyekAWU0-eA&_nc_ss=7a3a8&oh=00_Af3fm2KIA-gHxTXijVtJ7LgFTSn0Zw2691CKsmR4yJ4noQ&oe=69D38722"
+                alt="Sanitary Pad Distribution Program">
+            </div>
+            <div class="news-card-body">
+              <div class="article-meta">
+                <span class="article-cat">Outreach</span>
+                <span class="article-date">Jan 18, 2026</span>
+              </div>
+              <h3>Sanitary Pad Distribution Program</h3>
+              <p>Supporting dignity, confidence, and health for girls in rural and underserved communities.</p>
+            </div>
+          </article>
+
+          <article class="news-card reveal reveal-d2">
+            <div class="news-card-img-wrap">
+              <img class="news-card-img"
+                src="https://scontent.fnbo15-1.fna.fbcdn.net/v/t39.30808-6/618638008_925057433186369_6667268482734881095_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeHJFf4Vn4xhgbNMg1MGLehADe7luj-Lr2wN7uW6P4uvbKvZ-k8KPDd5e9akcxmB-hozQtJ9o9UBHIx0bPftHXoB&_nc_ohc=ksyJJRs-47AQ7kNvwFrKFF2&_nc_oc=AdpHTuFJSArX9lMYd4WZ1ThhRFL23S22dRXJF9DEoAEZegEjTpsYw5DpSpBsszH-nIw&_nc_pt=5&_nc_zt=23&_nc_ht=scontent.fnbo15-1.fna&_nc_gid=KHQOQaL7RmEyVc5BCKCKgg&_nc_ss=7a3a8&oh=00_Af1KyyYsUDZHfrQABxzoLf0bSJkXX3wKK-R7VT91vxemfg&oe=69D35EDE"
+                alt="Mentorship Program Launch">
+            </div>
+            <div class="news-card-body">
+              <div class="article-meta">
+                <span class="article-cat">Education</span>
+                <span class="article-date">Dec 5, 2025</span>
+              </div>
+              <h3>Mentorship Program Launch</h3>
+              <p>Connecting girls with dedicated mentors for growth, guidance, and expanded opportunity.</p>
+            </div>
+          </article>
+
+          <article class="news-card reveal reveal-d3">
+            <div class="news-card-img-wrap">
+              <img class="news-card-img"
+                src="https://scontent.fnbo19-1.fna.fbcdn.net/v/t39.30808-6/600334314_1298258278984284_4382419114012999835_n.jpg?stp=dst-jpg_s552x414_tt6&_nc_cat=100&ccb=1-7&_nc_sid=a934a8&_nc_eui2=AeGClqcHXhYswAAc2Ve8O8O0ptrSwfMekeum2tLB8x6R6_Gv2CxqGQxp_w8PhvauO3IHImB6qCy0G8JWZDpb8ac-&_nc_ohc=tWuPOP8Sio4Q7kNvwFq1wA7&_nc_oc=Adr8xw2eEKTXjBMopVAzGP_XpfJp_-1kBgHUucVf6yKmeOMFYWEMd13t96WmFJvQzUFKc0YUcPDUt7cvme1SB41W&_nc_zt=23&_nc_ht=scontent.fnbo19-1.fna&_nc_gid=jX7QiMgPhZqCOV2mZ23CYg&_nc_ss=7a3a8&oh=00_Af30lqLK-oVFsHsACEfNWa3XopXeLMkqKvGoQXitH2uygQ&oe=69D4521B"
+                alt="Uniform A Child Drive">
+            </div>
+            <div class="news-card-body">
+              <div class="article-meta">
+                <span class="article-cat">Programs</span>
+                <span class="article-date">Nov 20, 2025</span>
+              </div>
+              <h3>Uniform A Child — New Drive</h3>
+              <p>Removing barriers to education by providing uniforms so girls can attend school with confidence.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- RIGHT: Sidebar -->
+      <aside class="news-sidebar">
+
+        <div class="sidebar-block reveal">
+          <h4>Search</h4>
+          <div class="sidebar-search">
+            <input type="text" placeholder="Search articles…">
+            <button>Go</button>
+          </div>
+        </div>
+
+        <div class="sidebar-block reveal reveal-d1">
+          <h4>Categories</h4>
+          <ul class="category-list">
+            <li><a href="#">Education <span>4</span></a></li>
+            <li><a href="#">Outreach <span>6</span></a></li>
+            <li><a href="#">Events <span>3</span></a></li>
+            <li><a href="#">Impact Stories <span>5</span></a></li>
+            <li><a href="#">Programs <span>4</span></a></li>
+          </ul>
+        </div>
+
+        <div class="sidebar-block reveal reveal-d2">
+          <h4>Recent Posts</h4>
+          <div class="recent-posts">
+
+            <a href="#" class="recent-post">
+              <img class="recent-post-img"
+                src="https://scontent.fnbo15-1.fna.fbcdn.net/v/t39.30808-6/621729911_928217679537011_930795371045951732_n.jpg?stp=dst-jpg_s1080x2048_tt6&_nc_cat=101&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeHyUM7SoBXWOvq2bx_V6axBsZLpm8VCFVWxkumbxUIVVeq9YQ1eRMC7hpcUFjeTsHMK3EU4UNnZxmIAyjb7T4Wj&_nc_ohc=DaH9RsAWthkQ7kNvwHCPiTt&_nc_oc=AdpMddCvR0H0oyWmenGE_Wlv08X9KGwTAK2wDvAY5VT6oL0MnNeYFs1eDimSCkWyp2E&_nc_pt=5&_nc_zt=23&_nc_ht=scontent.fnbo15-1.fna&_nc_gid=KZ22SF18k1Fjvk0bldDWMg&_nc_ss=7a3a8&oh=00_Af0LWturplsBL3Yp-9_Gx5dRjkQVkCL0MFoR0aZvMyHd-Q&oe=69D370D7"
+                alt="">
+              <div>
+                <span class="recent-post-title">Empowering Girls Through Education</span>
+                <span class="recent-post-date">Mar 12, 2026</span>
+              </div>
+            </a>
+
+            <a href="#" class="recent-post">
+              <img class="recent-post-img"
+                src="https://scontent.fnbo15-1.fna.fbcdn.net/v/t39.30808-6/617116660_925057259853053_646089834711078155_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeFSpgY8iyUuaTVVjTbcpqMtEG8ctWWy_ysQbxy1ZbL_KxV20-FKWsMet-hDMAGjkOgVzkJmK5sRREtC0ur_zumz&_nc_ohc=GgLa9SlLvZ8Q7kNvwHFEI7q&_nc_oc=AdqzsrM7KtPR4Lr43zsn3AOSVPyCl2z1cCUJYzLYrTR06pKM_N2BE6BwIXIRZ_O0Sas&_nc_pt=5&_nc_zt=23&_nc_ht=scontent.fnbo15-1.fna&_nc_gid=h6bTla5IH4uaB0Hs6I4I6Q&_nc_ss=7a3a8&oh=00_Af0nelAfONp2eeJhIZtMUCV0L84iGaKgB5aRjDVg-PkDDg&oe=69D3875F"
+                alt="">
+              <div>
+                <span class="recent-post-title">Annual Girls Empowerment Summit</span>
+                <span class="recent-post-date">Feb 28, 2026</span>
+              </div>
+            </a>
+
+            <a href="#" class="recent-post">
+              <img class="recent-post-img"
+                src="https://scontent.fnbo15-1.fna.fbcdn.net/v/t39.30808-6/618638008_925057433186369_6667268482734881095_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeHJFf4Vn4xhgbNMg1MGLehADe7luj-Lr2wN7uW6P4uvbKvZ-k8KPDd5e9akcxmB-hozQtJ9o9UBHIx0bPftHXoB&_nc_ohc=ksyJJRs-47AQ7kNvwFrKFF2&_nc_oc=AdpHTuFJSArX9lMYd4WZ1ThhRFL23S22dRXJF9DEoAEZegEjTpsYw5DpSpBsszH-nIw&_nc_pt=5&_nc_zt=23&_nc_ht=scontent.fnbo15-1.fna&_nc_gid=KHQOQaL7RmEyVc5BCKCKgg&_nc_ss=7a3a8&oh=00_Af1KyyYsUDZHfrQABxzoLf0bSJkXX3wKK-R7VT91vxemfg&oe=69D35EDE"
+                alt="">
+              <div>
+                <span class="recent-post-title">Mentorship Program Launch</span>
+                <span class="recent-post-date">Dec 5, 2025</span>
+              </div>
+            </a>
+
+          </div>
+        </div>
+
+        <div class="sidebar-donate reveal reveal-d3">
+          <h4>Make an Impact</h4>
+          <p>Your donation directly transforms the life of a girl in Kenya.</p>
+          <a href="index.html#donate" class="btn-donate">Donate Now →</a>
+        </div>
+
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <div>
+        <div class="footer-brand-name">Binti<span>Care</span></div>
+        <p class="footer-brand-desc">Empowering girls through education, dignity, mentorship, and opportunity since 2019.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn">Fb</a>
+          <a href="#" class="social-btn">Ig</a>
+          <a href="#" class="social-btn">X</a>
+          <a href="#" class="social-btn">Yt</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="index.html#about">About Us</a>
+        <a href="index.html#programs">Programs</a>
+        <a href="index.html#impact">Our Impact</a>
+        <a href="index.html#donate">Donate</a>
+        <a href="news.html">News</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <form class="footer-form" id="contactForm">
+          <input type="text" name="name" placeholder="Full name" required>
+          <input type="email" name="email" placeholder="Email address" required>
+          <select name="interest" required>
+            <option value="">I am interested in…</option>
+            <option>Volunteering</option>
+            <option>Donations</option>
+            <option>Partnership</option>
+            <option>General Inquiry</option>
+          </select>
+          <textarea name="message" rows="3" placeholder="Your message…" required></textarea>
+          <button type="submit">Send Message</button>
+          <p class="form-msg" id="formMsg"></p>
+        </form>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 BintiCare Foundation. All Rights Reserved.</p>
+      <p>Developed by <strong>Baba Nile Digital Africa</strong></p>
+    </div>
+  </div>
+</footer>
+
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+/* ============================================================
+   NAV
+   ============================================================ */
+const burger   = document.getElementById('navBurger');
+const navLinks = document.getElementById('navLinks');
+const header   = document.getElementById('navHeader');
+
+burger.addEventListener('click', () => {
+  burger.classList.toggle('open');
+  navLinks.classList.toggle('open');
+});
+
+function navDD(id) {
+  const dd = document.getElementById(id);
+  if (window.innerWidth <= 768) {
+    document.querySelectorAll('.nav-drop').forEach(d => { if (d.id !== id) d.classList.remove('open'); });
+    dd.classList.toggle('open');
+  }
+}
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('.nav-drop') && window.innerWidth > 768)
+    document.querySelectorAll('.nav-drop').forEach(d => d.classList.remove('open'));
+  if (!e.target.closest('.nav-header') && window.innerWidth <= 768) {
+    navLinks.classList.remove('open');
+    burger.classList.remove('open');
+    document.querySelectorAll('.nav-drop').forEach(d => d.classList.remove('open'));
+  }
+});
+
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+const revealEls = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+revealEls.forEach(el => revealObs.observe(el));
+
+/* ============================================================
+   CONTACT FORM (EmailJS)
+   ============================================================ */
+emailjs.init('YOUR_PUBLIC_KEY');
+const contactForm = document.getElementById('contactForm');
+const formMsg = document.getElementById('formMsg');
+
+contactForm.addEventListener('submit', e => {
+  e.preventDefault();
+  formMsg.textContent = 'Sending…';
+  emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', contactForm)
+    .then(() => {
+      formMsg.textContent = 'Message sent — thank you!';
+      formMsg.style.color = '#4ade80';
+      contactForm.reset();
+    })
+    .catch(() => {
+      formMsg.textContent = 'Failed to send. Please try again.';
+      formMsg.style.color = '#f87171';
+    });
+});
+</script>
+
+</body>
+</html>

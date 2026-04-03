@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Partners — BintiCare Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN TOKENS — identical to index.html
+   ============================================================ */
+:root {
+  --rose:        #e8265e;
+  --rose-light:  #ff6b9d;
+  --rose-pale:   #fff0f5;
+  --rose-muted:  rgba(232,38,94,0.08);
+  --ink:         #0e0810;
+  --ink-soft:    #3d2b36;
+  --ink-muted:   #7a6570;
+  --cream:       #fdfaf8;
+  --white:       #ffffff;
+  --border:      rgba(14,8,16,0.08);
+  --border-rose: rgba(232,38,94,0.2);
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+
+  --nav-h: 72px;
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 36px;
+
+  --shadow-sm:   0 2px 12px rgba(14,8,16,0.06);
+  --shadow-md:   0 8px 32px rgba(14,8,16,0.10);
+  --shadow-lg:   0 20px 60px rgba(14,8,16,0.14);
+  --shadow-rose: 0 12px 40px rgba(232,38,94,0.22);
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: var(--font-body); }
+
+/* ============================================================
+   UTILITY
+   ============================================================ */
+.container { width: 90%; max-width: 1200px; margin: auto; }
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rose);
+  padding: 5px 14px;
+  background: var(--rose-muted);
+  border-radius: 30px;
+  margin-bottom: 18px;
+}
+
+/* ============================================================
+   NAVBAR — identical to index.html
+   ============================================================ */
+.nav-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: var(--nav-h);
+  background: rgba(253,250,248,0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+  transition: box-shadow 0.3s;
+}
+.nav-header.scrolled { box-shadow: var(--shadow-md); }
+.nav-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.nav-logo img { height: 42px; width: auto; }
+.nav-logo-text {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+}
+.nav-logo-text span { color: var(--rose); }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+}
+.nav-links li { position: relative; }
+.nav-links a,
+.nav-drop-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  padding: 8px 14px;
+  border-radius: var(--r-sm);
+  border: none;
+  background: none;
+  font-family: var(--font-body);
+  transition: background 0.2s, color 0.2s;
+}
+.nav-links a:hover,
+.nav-drop-btn:hover,
+.nav-links a.active {
+  background: var(--rose-muted);
+  color: var(--rose);
+}
+.nav-links a.active { font-weight: 600; }
+.nav-chevron { width: 13px; height: 13px; transition: transform 0.25s; }
+.nav-drop.open .nav-chevron { transform: rotate(180deg); }
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 190px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.nav-drop:hover .nav-dropdown,
+.nav-drop.open .nav-dropdown {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.nav-dropdown a {
+  font-size: 14px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: var(--ink-soft);
+}
+.nav-dropdown a:hover { background: var(--rose-muted); color: var(--rose); }
+.nav-cta {
+  padding: 10px 22px;
+  background: var(--rose);
+  color: whitesmoke;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 14px;
+  margin-left: 10px;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s !important;
+  box-shadow: 0 4px 16px rgba(232,38,94,0.3);
+}
+.nav-cta:hover {
+  background: #c91f52 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: var(--shadow-rose) !important;
+}
+.nav-burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 42px; height: 42px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  border-radius: var(--r-sm);
+  padding: 0;
+  transition: background 0.2s;
+}
+.nav-burger span {
+  display: block;
+  width: 18px; height: 2px;
+  background: var(--ink);
+  border-radius: 2px;
+  transition: transform 0.28s, opacity 0.28s;
+  transform-origin: center;
+}
+.nav-burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-burger.open span:nth-child(2) { opacity: 0; }
+.nav-burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+@media (max-width: 768px) {
+  .nav-burger { display: flex; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: var(--nav-h);
+    left: 0; right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px 20px;
+    gap: 2px;
+    box-shadow: var(--shadow-md);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a, .nav-drop-btn {
+    padding: 13px 16px;
+    font-size: 15px;
+    border-radius: var(--r-sm);
+    justify-content: space-between;
+  }
+  .nav-drop { width: 100%; }
+  .nav-dropdown {
+    position: static;
+    opacity: 1; transform: none;
+    pointer-events: none;
+    box-shadow: none;
+    border: none;
+    background: rgba(232,38,94,0.04);
+    border-radius: var(--r-sm);
+    margin: 3px 0 6px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    padding: 0 6px;
+  }
+  .nav-drop.open .nav-dropdown { pointer-events: auto; max-height: 300px; padding: 6px; }
+  .nav-cta { margin: 8px 0 4px; border-radius: var(--r-sm) !important; text-align: center; justify-content: center; }
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 15px 32px;
+  background: var(--rose);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 50px;
+  border: none;
+  box-shadow: var(--shadow-rose);
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+.btn-primary:hover { background: #c91f52; transform: translateY(-2px); box-shadow: 0 18px 50px rgba(232,38,94,0.3); }
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 15px 32px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 50px;
+  border: 1.5px solid var(--border);
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+}
+.btn-outline:hover { border-color: var(--rose); color: var(--rose); transform: translateY(-2px); background: var(--rose-muted); }
+
+/* ============================================================
+   HERO — same structure as index.html hero
+   ============================================================ */
+.hero {
+  position: relative;
+  min-height: calc(100vh - var(--nav-h));
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--cream);
+}
+.hero-img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0.18;
+}
+.hero-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+  105deg,
+  rgba(253, 250, 248, 0.8) 40%,
+  hsla(20, 4%, 84%, 0.65) 100%
+);
+}
+.hero-body {
+  position: relative;
+  z-index: 1;
+  padding: 100px 0 80px;
+}
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--rose);
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.1s forwards;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--ink);
+  max-width: 700px;
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.25s forwards;
+}
+.hero h1 em { font-style: italic; color: var(--rose); }
+.hero-desc {
+  font-size: 17px;
+  color: var(--ink-muted);
+  max-width: 520px;
+  line-height: 1.9;
+  margin-bottom: 40px;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.4s forwards;
+}
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.55s forwards;
+}
+.hero-stats {
+  display: flex;
+  gap: 48px;
+  margin-top: 60px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.7s forwards;
+}
+.hero-stat-num {
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--rose);
+  line-height: 1;
+}
+.hero-stat-lbl { font-size: 13px; color: var(--ink-muted); margin-top: 4px; }
+.hero-stat-divider { width: 1px; height: 48px; background: var(--border); align-self: center; }
+
+/* ============================================================
+   SECTION HEADER — shared
+   ============================================================ */
+.section-header { margin-bottom: 64px; }
+.section-header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+.section-header p {
+  font-size: 16px;
+  color: var(--ink-muted);
+  max-width: 560px;
+  line-height: 1.85;
+}
+
+/* ============================================================
+   MISSION / VISION / OBJECTIVES  — dark section like impact
+   ============================================================ */
+.mvv-section {
+  padding: 120px 0;
+  background: var(--ink);
+  position: relative;
+  overflow: hidden;
+}
+.mvv-section::before {
+  content: "";
+  position: absolute;
+  top: -200px; right: -200px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(232,38,94,0.18), transparent 70%);
+}
+.mvv-section::after {
+  content: "";
+  position: absolute;
+  bottom: -200px; left: -200px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(232,38,94,0.12), transparent 70%);
+}
+.mvv-inner { position: relative; z-index: 1; }
+.mvv-section .section-header h2 { color: var(--white); }
+.mvv-section .section-header p { color: rgba(255,255,255,0.5); }
+.mvv-section .tag { background: rgba(232,38,94,0.2); color: #ff7aaa; }
+
+.mvv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.mvv-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--r-lg);
+  padding: 36px 30px;
+  transition: background 0.3s, border-color 0.3s, transform 0.3s;
+}
+.mvv-card:hover {
+  background: rgba(232,38,94,0.08);
+  border-color: rgba(232,38,94,0.3);
+  transform: translateY(-4px);
+}
+.mvv-icon {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  background: rgba(232,38,94,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+}
+.mvv-icon svg {
+  width: 24px; height: 24px;
+  stroke: var(--rose-light);
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mvv-card h3 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 14px;
+}
+.mvv-card p {
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.85;
+}
+.mvv-card ul {
+  list-style: none;
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mvv-card ul li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.6;
+}
+.mvv-card ul li::before {
+  content: "";
+  display: block;
+  flex-shrink: 0;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--rose);
+  margin-top: 7px;
+}
+
+/* ============================================================
+   PARTNERS SECTION  — cream background like about/programs
+   ============================================================ */
+.partners-section {
+  padding: 120px 0;
+  background: var(--rose-pale);
+}
+
+/* Tier label */
+.tier-label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.tier-label-text {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+.tier-label-line { flex: 1; height: 1px; background: var(--border); }
+
+/* 3-col featured row */
+.partners-featured {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 60px;
+}
+
+/* 4-col regular row */
+.partners-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 60px;
+}
+
+/* ---- Partner card (featured) ---- */
+.partner-card-featured {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+  position: relative;
+}
+.partner-card-featured::after {
+  content: "";
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--rose), var(--rose-light));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.partner-card-featured:hover::after { transform: scaleX(1); }
+.partner-card-featured:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--border-rose);
+}
+
+/* Clickable logo area */
+.partner-logo-link {
+  display: block;
+  width: 100%;
+  height: 130px;
+  overflow: hidden;
+  background: var(--cream);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  transition: background 0.3s;
+}
+.partner-logo-link:hover { background: var(--rose-pale); }
+.partner-logo-link img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 18px 24px;
+  transition: transform 0.4s ease, opacity 0.3s;
+}
+.partner-logo-link:hover img { transform: scale(1.06); opacity: 0.85; }
+
+/* Fallback logo block (shown when image fails) */
+.partner-logo-fallback {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px 24px;
+}
+.partner-logo-link img.errored + .partner-logo-fallback,
+.partner-logo-link .partner-logo-fallback.show { display: flex; }
+.logo-badge {
+  width: 50px; height: 50px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--white);
+  flex-shrink: 0;
+}
+.logo-badge-text {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+}
+.logo-badge-sub { font-size: 11px; color: var(--ink-muted); }
+
+.partner-card-body { padding: 22px; flex: 1; display: flex; flex-direction: column; }
+.partner-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+.badge-strategic   { background: rgba(232,38,94,0.1); color: var(--rose); }
+.badge-implementing{ background: rgba(59,130,246,0.1); color: #3b82f6; }
+.badge-funding     { background: rgba(16,185,129,0.1); color: #10b981; }
+.badge-media       { background: rgba(245,158,11,0.1); color: #f59e0b; }
+.badge-govt        { background: rgba(139,92,246,0.1); color: #8b5cf6; }
+
+.partner-card-body h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.partner-card-body p {
+  font-size: 14px;
+  color: var(--ink-muted);
+  line-height: 1.75;
+  flex: 1;
+  margin-bottom: 16px;
+}
+.partner-focus-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.focus-tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: var(--rose-pale);
+  color: var(--rose);
+}
+.focus-tag.blue   { background: rgba(59,130,246,0.08); color: #3b82f6; }
+.focus-tag.green  { background: rgba(16,185,129,0.08); color: #10b981; }
+.focus-tag.amber  { background: rgba(245,158,11,0.08); color: #f59e0b; }
+.focus-tag.purple { background: rgba(139,92,246,0.08); color: #8b5cf6; }
+
+/* ---- Partner card (regular small) ---- */
+.partner-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+.partner-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--border-rose);
+}
+.partner-card .partner-logo-link {
+  height: 90px;
+}
+.partner-card .partner-logo-link img { padding: 14px 18px; }
+.partner-card-sm-body { padding: 16px 18px; }
+.partner-card-sm-body h4 {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+.partner-card-sm-body p {
+  font-size: 12px;
+  color: var(--ink-muted);
+  line-height: 1.65;
+}
+
+/* ============================================================
+   VALUE SECTION  — same as donate (cream/white)
+   ============================================================ */
+.value-section {
+  padding: 120px 0;
+  background: var(--white);
+}
+.value-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.value-card {
+  background: var(--cream);
+  border-radius: var(--r-lg);
+  padding: 32px 24px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s, box-shadow 0.3s;
+  text-align: center;
+}
+.value-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+.value-icon {
+  width: 56px; height: 56px;
+  background: var(--rose-muted);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+}
+.value-icon svg {
+  width: 24px; height: 24px;
+  stroke: var(--rose);
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.value-card h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.value-card p { font-size: 13px; color: var(--ink-muted); line-height: 1.75; }
+
+/* ============================================================
+   TESTIMONIALS  — rose-pale like programs
+   ============================================================ */
+.testimonials {
+  padding: 120px 0;
+  background: var(--rose-pale);
+}
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.testimonial-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.testimonial-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+.testimonial-quote {
+  font-size: 42px;
+  font-family: var(--font-display);
+  color: var(--rose);
+  line-height: 1;
+  margin-bottom: 14px;
+  opacity: 0.4;
+}
+.testimonial-card p {
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.85;
+  font-style: italic;
+  margin-bottom: 22px;
+}
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.testimonial-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--rose-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--rose);
+  flex-shrink: 0;
+}
+.testimonial-name { font-size: 14px; font-weight: 600; color: var(--ink); }
+.testimonial-role { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+
+/* ============================================================
+   BECOME A PARTNER — white section like about
+   ============================================================ */
+.become-partner {
+  padding: 120px 0;
+  background: var(--cream);
+}
+.become-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.become-content h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+.become-content p {
+  font-size: 16px;
+  color: var(--ink-muted);
+  line-height: 1.9;
+  margin-bottom: 16px;
+}
+.become-options {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 28px 0 36px;
+}
+.become-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--white);
+  transition: border-color 0.2s, background 0.2s;
+}
+.become-option:hover { border-color: var(--border-rose); background: var(--rose-pale); }
+.become-option-icon {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  background: var(--rose-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.become-option-icon svg {
+  width: 18px; height: 18px;
+  stroke: var(--rose);
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.become-option-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 3px; }
+.become-option-desc { font-size: 13px; color: var(--ink-muted); line-height: 1.5; }
+.become-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+/* Form side */
+.become-form-wrap {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: 40px;
+  box-shadow: var(--shadow-sm);
+}
+.become-form-wrap h3 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.become-form-wrap > p {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+.form-field { margin-bottom: 14px; }
+.form-field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-sm);
+  font-size: 14px;
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--ink);
+  transition: border-color 0.2s;
+  outline: none;
+}
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus { border-color: var(--rose); background: var(--white); }
+.form-field textarea { resize: none; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.btn-submit {
+  width: 100%;
+  margin-top: 8px;
+  padding: 14px;
+  background: var(--rose);
+  color: var(--white);
+  border: none;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: var(--shadow-rose);
+  transition: background 0.2s, transform 0.15s;
+  cursor: pointer;
+}
+.btn-submit:hover { background: #c91f52; transform: translateY(-1px); }
+.form-success {
+  display: none;
+  padding: 14px;
+  background: rgba(16,185,129,0.1);
+  border: 1px solid rgba(16,185,129,0.3);
+  border-radius: var(--r-sm);
+  font-size: 14px;
+  color: #10b981;
+  text-align: center;
+  margin-top: 12px;
+}
+
+/* ============================================================
+   FOOTER — identical to index.html
+   ============================================================ */
+.footer {
+  background: var(--ink);
+  color: var(--white);
+  padding: 80px 0 0;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1.5fr;
+  gap: 60px;
+  padding-bottom: 60px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.footer-brand-name {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.footer-brand-name span { color: var(--rose); }
+.footer-brand-desc {
+  font-size: 14px;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.8;
+  max-width: 240px;
+}
+.footer-socials { display: flex; gap: 10px; margin-top: 24px; }
+.social-btn {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.5);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.social-btn:hover { background: var(--rose); color: var(--white); border-color: var(--rose); }
+.footer-col h4 {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+.footer-col a {
+  display: block;
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 10px;
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--rose-light); }
+.footer-form { display: flex; flex-direction: column; gap: 10px; }
+.footer-form input,
+.footer-form select,
+.footer-form textarea {
+  padding: 11px 14px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--r-sm);
+  background: rgba(255,255,255,0.05);
+  color: var(--white);
+  font-size: 13px;
+  font-family: var(--font-body);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.footer-form input::placeholder,
+.footer-form textarea::placeholder { color: rgba(255,255,255,0.3); }
+.footer-form input:focus,
+.footer-form select:focus,
+.footer-form textarea:focus { border-color: var(--rose); }
+.footer-form select option { background: var(--ink); }
+.footer-form textarea { resize: none; }
+.footer-form button {
+  padding: 12px;
+  background: var(--rose);
+  color: var(--white);
+  border: none;
+  border-radius: var(--r-sm);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font-body);
+  transition: background 0.2s;
+  cursor: pointer;
+}
+.footer-form button:hover { background: #c91f52; }
+.form-msg { font-size: 13px; color: rgba(255,255,255,0.4); }
+.footer-bottom {
+  padding: 20px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.footer-bottom p { font-size: 13px; color: rgba(255,255,255,0.3); }
+.footer-bottom strong { color: rgba(255,255,255,0.5); }
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: 0.1s; }
+.reveal-d2 { transition-delay: 0.2s; }
+.reveal-d3 { transition-delay: 0.3s; }
+.reveal-d4 { transition-delay: 0.4s; }
+.reveal-d5 { transition-delay: 0.5s; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1000px) {
+  .mvv-grid          { grid-template-columns: 1fr; gap: 20px; }
+  .partners-featured { grid-template-columns: repeat(2, 1fr); }
+  .partners-grid     { grid-template-columns: repeat(2, 1fr); }
+  .value-grid        { grid-template-columns: repeat(2, 1fr); }
+  .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+  .become-grid       { grid-template-columns: 1fr; gap: 48px; }
+  .footer-grid       { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .partners-featured { grid-template-columns: 1fr; }
+  .partners-grid     { grid-template-columns: 1fr; }
+  .value-grid        { grid-template-columns: 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .footer-grid       { grid-template-columns: 1fr; gap: 40px; }
+  .footer-bottom     { flex-direction: column; text-align: center; }
+  .hero-actions      { flex-direction: column; }
+  .hero-stats        { gap: 28px; }
+  .hero-stat-divider { display: none; }
+  .form-row          { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVBAR
+     ============================================================ -->
+<header class="nav-header" id="navHeader">
+  <div class="container nav-inner">
+
+    <a href="index.html" class="nav-logo">
+      <img src="binti logo.jpg" alt="BintiCare" onerror="this.style.display='none'">
+      <span class="nav-logo-text">Binti<span>Care</span></span>
+    </a>
+
+    <button class="nav-burger" id="navBurger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+
+      <li class="nav-drop" id="nd1">
+        <button class="nav-drop-btn" onclick="navDD('nd1')">
+          Who We Are
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="nav-dropdown">
+          <a href="About.html">About Us</a>
+          <a href="team.html">Our Team</a>
+          <a href="partners.html" class="active">Our Partners</a>
+        </div>
+      </li>
+
+      <li class="nav-drop" id="nd2">
+        <button class="nav-drop-btn" onclick="navDD('nd2')">
+          What We Do
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="nav-dropdown">
+          <a href="index.html#programs">Our Programs</a>
+          <a href="gallery.html">Our Gallery</a>
+        </div>
+      </li>
+
+      <li><a href="news.html">News</a></li>
+      <li><a href="index.html#donate" class="nav-cta">Support Us</a></li>
+    </ul>
+
+  </div>
+</header>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero">
+  <div class="hero-img">
+    <img src="https://scontent.fnbo19-2.fna.fbcdn.net/v/t39.30808-6/539754262_813980417627405_6612251560827008417_n.jpg?stp=dst-jpg_s1080x2048_tt6&_nc_cat=105&ccb=1-7&_nc_sid=127cfc&_nc_ohc=VTOXWXgTUewQ7kNvwEkgcYM&_nc_oc=AdqSLmwuD-bb53N8CaTxngo8WvxlTLf-4zS9-Y5yQM6JDZ4FNiphU3usIGLPAroEE1Af5QNwjuYBa4ytYIJqL7E4&_nc_zt=23&_nc_ht=scontent.fnbo19-2.fna&_nc_gid=AKHfYqsgC_3j5czVlCNhBQ&_nc_ss=7a3a8&oh=00_Af2l_sIrKAbzOxoZXqL0gXX-avdqdDvbT0EHSHYAOugq6Q&oe=69D442AB" alt="Our Partners">
+  </div>
+
+  <div class="container hero-body">
+    <p class="hero-eyebrow">Stronger Together — Our Global Network</p>
+    <h1>Our <em>Partners</em> &amp;<br>Collaborators</h1>
+    <p class="hero-desc">Lasting change is built through collaboration. Together with our international and local partners, we are transforming the lives of girls and young women across Kenya.</p>
+
+    <div class="hero-actions">
+      <a href="#become-partner" class="btn-primary">
+        Become a Partner
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a href="index.html" class="btn-outline">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Back to Home
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">10+</div>
+        <div class="hero-stat-lbl">Active Partners</div>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div>
+        <div class="hero-stat-num">3+</div>
+        <div class="hero-stat-lbl">International NGOs</div>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div>
+        <div class="hero-stat-num">25+</div>
+        <div class="hero-stat-lbl">Communities Reached</div>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div>
+        <div class="hero-stat-num">2</div>
+        <div class="hero-stat-lbl">Countries Represented</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     MISSION / VISION / OBJECTIVES
+     ============================================================ -->
+<section class="mvv-section">
+  <div class="container mvv-inner">
+    <div class="section-header reveal">
+      <span class="tag">Why We Partner</span>
+      <h2>Guided by Purpose,<br>Driven by Impact</h2>
+      <p>Every partnership we build is anchored in our core mission, vision, and strategic objectives — ensuring that collaboration translates into real, measurable change.</p>
+    </div>
+
+    <div class="mvv-grid">
+
+      <div class="mvv-card reveal">
+        <div class="mvv-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <h3>Our Mission</h3>
+        <p>To empower young women and girls with tools to create sustainable social and economic change for themselves, their families, and their communities.</p>
+      </div>
+
+      <div class="mvv-card reveal reveal-d1">
+        <div class="mvv-icon">
+          <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <h3>Our Vision</h3>
+        <p>To create a future where all women and girls have the tools and power to reach their full potential and the opportunity to thrive.</p>
+      </div>
+
+      <div class="mvv-card reveal reveal-d2">
+        <div class="mvv-icon">
+          <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <h3>Our Objectives</h3>
+        <ul>
+          <li>Sensitize girls and women to uphold their dignity and live safe, fulfilled, and productive lives.</li>
+          <li>Integrate education and livelihood skills through training for socio-economic self-reliance.</li>
+          <li>Rescue vulnerable girls, provide safe spaces, psychosocial support, and access to education.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PARTNERS
+     ============================================================ -->
+<section class="partners-section" id="partners">
+  <div class="container">
+
+    <div class="section-header reveal">
+      <span class="tag">Our Network</span>
+      <h2>Partners Who Believe<br>in Girls' Power</h2>
+      <p>From international development organisations to local community champions, our partners share one conviction — that investing in girls transforms entire societies.</p>
+    </div>
+
+    <!-- STRATEGIC (3 featured cards) -->
+    <div class="tier-label reveal">
+      <span class="tier-label-text">Strategic Partners</span>
+      <div class="tier-label-line"></div>
+    </div>
+
+    <div class="partners-featured">
+
+      <!-- 1. Step 30 -->
+      <div class="partner-card-featured reveal">
+        <a class="partner-logo-link" href="https://www.step30.org/en/front-page" target="_blank" rel="noopener" aria-label="Visit Step 30 Kenya">
+          <img
+            src="https://scontent.fnuu2-1.fna.fbcdn.net/v/t39.30808-1/476675581_122106491870766074_2388139649903680818_n.jpg?stp=dst-jpg_s480x480_tt6&_nc_cat=108&ccb=1-7&_nc_sid=2d3e12&_nc_eui2=AeEcmkTexXYDg_BprfU4lYEumqNzk6Zjza2ao3OTpmPNrbUSCXajnwIPXRWiv7iDIWwyXr4XDuoBtaURaT7e4GCX&_nc_ohc=vU-NFJYMRycQ7kNvwGBbYsw&_nc_oc=AdrrfvYlh7f3n77dEw5L1xA55vVCu6vRwHBqkhnCWpl9rjaB35D8KSCj_7Z_SshvlDY&_nc_pt=5&_nc_zt=24&_nc_ht=scontent.fnuu2-1.fna&_nc_gid=W4bqxqbY_R8Rp7FxLlpGKg&_nc_ss=7a3a8&oh=00_Af2tG3f1yCFAn4Zy4RT-aEjf6zz8lF_Bh24qkc4WAdyTJg&oe=69D54358"
+            alt="Step 30 logo"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="partner-logo-fallback">
+            <div class="logo-badge" style="background:#005a9c;">SP</div>
+            <div>
+              <div class="logo-badge-text">Step 30</div>
+              <div class="logo-badge-sub">Step 30 Kenya</div>
+            </div>
+          </div>
+        </a>
+        <div class="partner-card-body">
+          <span class="partner-badge badge-strategic">Strategic Partner</span>
+          <h3>Step 30 Kenya</h3>
+          <p>Advancing gender equality and women's empowerment initiatives across Kenya, with a focus on grassroots programming and policy advocacy.</p>
+          <div class="partner-focus-tags">
+            <span class="focus-tag">Gender Equality</span>
+            <span class="focus-tag blue">Advocacy</span>
+            <span class="focus-tag green">Policy</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Girl Child Network -->
+      <div class="partner-card-featured reveal reveal-d1">
+        <a class="partner-logo-link" href="https://girlchildnetwoafrica.org/" target="_blank" rel="noopener" aria-label="Visit Girl Child Network">
+          <img
+            src="https://scontent.fnuu2-1.fna.fbcdn.net/v/t39.30808-1/478285334_602604299337504_8407170866724305509_n.jpg?stp=dst-jpg_s480x480_tt6&_nc_cat=107&ccb=1-7&_nc_sid=2d3e12&_nc_eui2=AeHjln-w3oPS2FqQKFcfDqyWR2T1Z-TNQQZHZPVn5M1BBobylzX0-L9U_AmDDwfCdBjWe91oqSnl8Hj2NLaWaDcg&_nc_ohc=Kb_vb5bgms8Q7kNvwEEsA-o&_nc_oc=AdrqYVNx-q_vg6Wdt4zN_wFx35k2VdCs2z7ueogW9C77A0Y6T4j8RENmuNgrlCA2wCc&_nc_pt=5&_nc_zt=24&_nc_ht=scontent.fnuu2-1.fna&_nc_gid=4Bpi5mxjkODjVwT9IAgf6g&_nc_ss=7a3a8&oh=00_Af2474qpRQS4quzHTDaNJ9vXFOJujjAC5Tb32Xv00oaV3Q&oe=69D52BA4"
+            alt="Girl Child Network logo"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="partner-logo-fallback">
+            <div class="logo-badge" style="background:#e31837;">GCN</div>
+            <div>
+              <div class="logo-badge-text">Vessel Of Hope</div>
+              <div class="logo-badge-sub">Vessel Of Hope</div>
+            </div>
+          </div>
+        </a>
+        <div class="partner-card-body">
+          <span class="partner-badge badge-implementing">Education</span>
+          <h3>Vessel Of Hope</h3>
+          <p>A Vocational College that empowers young men and women with technical skills.</p>
+          <div class="partner-focus-tags">
+            <span class="focus-tag">Education</span>
+            <span class="focus-tag amber">Technical Skills</span>
+            <span class="focus-tag purple">Leadership</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Save the Children -->
+      <div class="partner-card-featured reveal reveal-d2">
+        <a class="partner-logo-link" href="https://lishekwamtotokenya.org/" target="_blank" rel="noopener" aria-label="Visit Save the Children Kenya">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Save_the_Children_Logo.svg/320px-Save_the_Children_Logo.svg.png"
+            alt="Save the Children logo"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="partner-logo-fallback">
+            <div class="logo-badge" style="background:#00833e;">SC</div>
+            <div>
+              <div class="logo-badge-text">Save the Children</div>
+              <div class="logo-badge-sub">Kenya Programme</div>
+            </div>
+          </div>
+        </a>
+        <div class="partner-card-body">
+          <span class="partner-badge badge-funding">Funding Partner</span>
+          <h3>Save the Children</h3>
+          <p>Collaborating on child welfare, nutrition, and education access programmes to ensure no child in Kenya is left behind.</p>
+          <div class="partner-focus-tags">
+            <span class="focus-tag green">Nutrition</span>
+            <span class="focus-tag blue">Child Welfare</span>
+            <span class="focus-tag">Education</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- IMPLEMENTING (4 regular cards) -->
+    <div class="tier-label reveal">
+      <span class="tier-label-text">Implementing &amp; Programme Partners</span>
+      <div class="tier-label-line"></div>
+    </div>
+
+    <div class="partners-grid">
+
+      <!-- 4. Plan International -->
+      <div class="partner-card reveal">
+        <a class="partner-logo-link" href="https://plan-international.org/kenya/" target="_blank" rel="noopener" aria-label="Visit Plan International Kenya">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Plan_International_Logo.svg/320px-Plan_International_Logo.svg.png"
+            alt="Plan International logo"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="partner-logo-fallback">
+            <div class="logo-badge" style="background:#7c3aed;width:38px;height:38px;font-size:12px;border-radius:8px;">Plan</div>
+            <div><div class="logo-badge-text" style="font-size:14px;">Plan International</div></div>
+          </div>
+        </a>
+        <div class="partner-card-sm-body">
+          <span class="partner-badge badge-implementing">Programme Partner</span>
+          <h4>Plan International Kenya</h4>
+          <p>Child-rights programming focused on girls' education, protection from early marriage, and economic empowerment.</p>
+        </div>
+      </div>
+
+      <!-- 5. ActionAid Kenya -->
+      <div class="partner-card reveal reveal-d1">
+        <a class="partner-logo-link" href="https://actionaid.org/kenya" target="_blank" rel="noopener" aria-label="Visit ActionAid Kenya">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Actionaid_logo.svg/320px-Actionaid_logo.svg.png"
+            alt="ActionAid logo"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="partner-logo-fallback">
+            <div class="logo-badge" style="background:#059669;width:38px;height:38px;font-size:12px;border-radius:8px;">AA</div>
+            <div><div class="logo-badge-text" style="font-size:14px;">ActionAid Kenya</div></div>
+          </div>
+        </a>
+        <div class="partner-card-sm-body">
+          <span class="partner-badge badge-implementing">Programme Partner</span>
+          <h4>ActionAid Kenya</h4>
+          <p>Co-designing community-level advocacy and women's rights programmes that complement BintiCare's grassroots model.</p>
+        </div>
+      </div>
+
+      <!-- 6. CARE International -->
+      <div class="partner-card reveal reveal-d2">
+        <a class="partner-logo-link" href="https://www.care.org/our-work/where-we-work/kenya/" target="_blank" rel="noopener" aria-label="Visit CARE International Kenya">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/CARE_logo.svg/320px-CARE_logo.svg.png"
+            alt="CARE International logo"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="partner-logo-fallback">
+            <div class="logo-badge" style="background:#0891b2;width:38px;height:38px;font-size:11px;border-radius:8px;">CARE</div>
+            <div><div class="logo-badge-text" style="font-size:14px;">CARE International</div></div>
+          </div>
+        </a>
+        <div class="partner-card-sm-body">
+          <span class="partner-badge badge-implementing">Programme Partner</span>
+          <h4>CARE International</h4>
+          <p>Delivering menstrual health and livelihood programmes for adolescent girls across Nairobi and Coast regions.</p>
+        </div>
+      </div>
+
+      <!-- 7. USAID Kenya -->
+      <div class="partner-card reveal reveal-d3">
+        <a class="partner-logo-link" href="https://www.usaid.gov/kenya" target="_blank" rel="noopener" aria-label="Visit USAID Kenya">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/USAID-Identity.svg/320px-USAID-Identity.svg.png"
+            alt="USAID logo"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="partner-logo-fallback">
+            <div class="logo-badge" style="background:#0369a1;width:38px;height:38px;font-size:11px;border-radius:8px;">USAID</div>
+            <div><div class="logo-badge-text" style="font-size:14px;">USAID Kenya</div></div>
+          </div>
+        </a>
+        <div class="partner-card-sm-body">
+          <span class="partner-badge badge-funding">Funding Partner</span>
+          <h4>USAID Kenya</h4>
+          <p>Development funding supporting our school uniform and education continuity programme in Rift Valley counties.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- COMMUNITY & MEDIA (3 regular cards) -->
+    <div class="tier-label reveal">
+      <span class="tier-label-text">Community &amp; Government Partners</span>
+      <div class="tier-label-line"></div>
+    </div>
+
+    <div class="partners-grid" style="grid-template-columns: repeat(3,1fr);">
+
+      <!-- 8. KCB Foundation -->
+      <div class="partner-card reveal">
+        <a class="partner-logo-link" href="https://ke.kcbgroup.com/about/corporate-responsibility/kcb-foundation" target="_blank" rel="noopener" aria-label="Visit KCB Foundation">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/KCB_Group_logo.svg/320px-KCB_Group_logo.svg.png"
+            alt="KCB Foundation logo"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="partner-logo-fallback">
+            <div class="logo-badge" style="background:#6d28d9;width:38px;height:38px;font-size:12px;border-radius:8px;">KCB</div>
+            <div><div class="logo-badge-text" style="font-size:14px;">KCB Foundation</div></div>
+          </div>
+        </a>
+        <div class="partner-card-sm-body">
+          <span class="partner-badge badge-funding">CSR Partner</span>
+          <h4>KCB Foundation</h4>
+          <p>Corporate social investment partner supporting our school bursary and financial literacy programmes for girls.</p>
+        </div>
+      </div>
+
+      <!-- 9. Ministry of Education Kenya -->
+      <div class="partner-card reveal reveal-d1">
+        <a class="partner-logo-link" href="https://www.education.go.ke/" target="_blank" rel="noopener" aria-label="Visit Kenya Ministry of Education">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Flag_of_Kenya.svg/160px-Flag_of_Kenya.svg.png"
+            alt="Ministry of Education Kenya logo"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="partner-logo-fallback">
+            <div class="logo-badge" style="background:#047857;width:38px;height:38px;font-size:11px;border-radius:8px;">MoE</div>
+            <div><div class="logo-badge-text" style="font-size:14px;">Ministry of Education</div></div>
+          </div>
+        </a>
+        <div class="partner-card-sm-body">
+          <span class="partner-badge badge-govt">Government Partner</span>
+          <h4>Ministry of Education, Kenya</h4>
+          <p>Facilitating school access, free uniform initiatives, and national curriculum alignment for our programmes.</p>
+        </div>
+      </div>
+
+      <!-- 10. GIZ Kenya -->
+      <div class="partner-card reveal reveal-d2">
+        <a class="partner-logo-link" href="https://www.giz.de/en/worldwide/346.html" target="_blank" rel="noopener" aria-label="Visit GIZ Kenya">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/GIZ_Logo.svg/320px-GIZ_Logo.svg.png"
+            alt="GIZ logo"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="partner-logo-fallback">
+            <div class="logo-badge" style="background:#ca8a04;width:38px;height:38px;font-size:12px;border-radius:8px;">GIZ</div>
+            <div><div class="logo-badge-text" style="font-size:14px;">GIZ Kenya</div></div>
+          </div>
+        </a>
+        <div class="partner-card-sm-body">
+          <span class="partner-badge badge-funding">Development Partner</span>
+          <h4>GIZ Kenya</h4>
+          <p>German development cooperation supporting vocational training and economic empowerment pathways for young women.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     VALUE OF PARTNERSHIP
+     ============================================================ -->
+<section class="value-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="tag">Partnership Value</span>
+      <h2>What We Bring to<br>Every Partnership</h2>
+      <p>When you partner with BintiCare, you join a movement with deep community roots, proven programme models, and an unwavering commitment to girls' rights and dignity.</p>
+    </div>
+
+    <div class="value-grid">
+      <div class="value-card reveal">
+        <div class="value-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Community Trust</h3>
+        <p>Over 6 years of grassroots presence across 25+ Kenyan communities means unmatched access and credibility at the last mile.</p>
+      </div>
+      <div class="value-card reveal reveal-d1">
+        <div class="value-icon">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        <h3>Proven Impact</h3>
+        <p>78,000+ girls reached with documented, measurable outcomes across education, health, and mentorship pillars.</p>
+      </div>
+      <div class="value-card reveal reveal-d2">
+        <div class="value-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+        </div>
+        <h3>National Reach</h3>
+        <p>Active programming spanning Nairobi, Coast, Rift Valley, and Western Kenya — scaling with the right partners.</p>
+      </div>
+      <div class="value-card reveal reveal-d3">
+        <div class="value-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+        </div>
+        <h3>Full Transparency</h3>
+        <p>Rigorous programme monitoring, public impact reporting, and financial accountability for every partner and donor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+     ============================================================ -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="tag">Partner Voices</span>
+      <h2>What Our Partners<br>Say About Us</h2>
+      <p>Hear from the organisations and individuals who have walked alongside BintiCare in transforming the lives of girls across Kenya.</p>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-quote">"</div>
+        <p>BintiCare demonstrates the kind of community-centred leadership we need more of in the development sector. Their on-ground knowledge and genuine relationships with families make every programme we co-design truly impactful.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">A</div>
+          <div>
+            <div class="testimonial-name">Amina Wanjiru</div>
+            <div class="testimonial-role">Programme Officer, UN Women Kenya</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal reveal-d1">
+        <div class="testimonial-quote">"</div>
+        <p>Our collaboration on the Uniform A Child initiative showed us the power of a focused, passionate team. They delivered not just uniforms — they delivered hope and belonging to hundreds of girls who almost dropped out.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">D</div>
+          <div>
+            <div class="testimonial-name">David Kamau</div>
+            <div class="testimonial-role">CSR Manager, KCB Foundation</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal reveal-d2">
+        <div class="testimonial-quote">"</div>
+        <p>Working with BintiCare has reinforced our belief that local organisations are the backbone of sustainable change. Their mentorship programme is among the most thoughtfully designed we have encountered in the region.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">F</div>
+          <div>
+            <div class="testimonial-name">Fatuma Osman</div>
+            <div class="testimonial-role">Country Director, Plan International Kenya</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     BECOME A PARTNER
+     ============================================================ -->
+<section class="become-partner" id="become-partner">
+  <div class="container">
+    <div class="become-grid">
+
+      <div class="become-content">
+        <span class="tag reveal">Join Our Network</span>
+        <h2 class="reveal reveal-d1">Partner With Us to<br>Change a Girl's Life</h2>
+        <p class="reveal reveal-d2">Whether you are an international NGO, a Kenyan corporation, a community organisation, or an individual philanthropist — there is a meaningful partnership opportunity waiting for you at BintiCare.</p>
+        <p class="reveal reveal-d2">Every partnership is tailored to your capacity, values, and impact goals. Together we can reach more girls, faster.</p>
+
+        <div class="become-options reveal reveal-d3">
+          <div class="become-option">
+            <div class="become-option-icon">
+              <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2"/><path d="M8 7V5a2 2 0 0 0-4 0v2"/></svg>
+            </div>
+            <div>
+              <div class="become-option-title">Programme Partner</div>
+              <div class="become-option-desc">Co-design and co-implement programmes with our field teams across Kenya.</div>
+            </div>
+          </div>
+          <div class="become-option">
+            <div class="become-option-icon">
+              <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <div>
+              <div class="become-option-title">Funding / CSR Partner</div>
+              <div class="become-option-desc">Direct financial support tied to specific programmes with transparent reporting.</div>
+            </div>
+          </div>
+          <div class="become-option">
+            <div class="become-option-icon">
+              <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <div class="become-option-title">Advocacy &amp; Media Partner</div>
+              <div class="become-option-desc">Help amplify girls' voices and BintiCare's mission to wider audiences.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="become-actions reveal reveal-d4">
+          <a href="mailto:partnerships@binticare.org" class="btn-primary">
+            Email Our Team
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="index.html#donate" class="btn-outline">Donate Instead</a>
+        </div>
+      </div>
+
+      <!-- Partnership enquiry form -->
+      <div class="become-form-wrap reveal reveal-d2">
+        <span class="tag">Partnership Enquiry</span>
+        <h3>Get in Touch</h3>
+        <p>Fill in the form below and our partnerships team will respond within 2 business days.</p>
+
+        <form id="partnerForm">
+          <div class="form-row">
+            <div class="form-field">
+              <label>First Name</label>
+              <input type="text" placeholder="Jane" required>
+            </div>
+            <div class="form-field">
+              <label>Last Name</label>
+              <input type="text" placeholder="Doe" required>
+            </div>
+          </div>
+          <div class="form-field">
+            <label>Organisation</label>
+            <input type="text" placeholder="Organisation name" required>
+          </div>
+          <div class="form-field">
+            <label>Email Address</label>
+            <input type="email" placeholder="you@organisation.org" required>
+          </div>
+          <div class="form-field">
+            <label>Partnership Type</label>
+            <select required>
+              <option value="">Select partnership type…</option>
+              <option>Programme Partner</option>
+              <option>Funding / CSR Partner</option>
+              <option>Advocacy &amp; Media Partner</option>
+              <option>Government / Policy Partner</option>
+              <option>Academic / Research Partner</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Message</label>
+            <textarea rows="4" placeholder="Tell us about your organisation and how you'd like to partner with BintiCare…" required></textarea>
+          </div>
+          <button type="submit" class="btn-submit">
+            Submit Enquiry
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="display:inline-block;margin-left:6px;vertical-align:-3px"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+          <div class="form-success" id="partnerSuccess">
+            🎉 Thank you! We'll be in touch within 2 business days.
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER — identical to index.html
+     ============================================================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <div>
+        <div class="footer-brand-name">Binti<span>Care</span></div>
+        <p class="footer-brand-desc">Empowering girls through education, dignity, mentorship, and opportunity since 2019.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn">Fb</a>
+          <a href="#" class="social-btn">Ig</a>
+          <a href="#" class="social-btn">X</a>
+          <a href="#" class="social-btn">Yt</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="index.html#about">About Us</a>
+        <a href="index.html#programs">Programs</a>
+        <a href="index.html#impact">Our Impact</a>
+        <a href="index.html#donate">Donate</a>
+        <a href="news.html">News</a>
+        <a href="partners.html">Partners</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <form class="footer-form" id="contactForm">
+          <input type="text" name="name" placeholder="Full name" required>
+          <input type="email" name="email" placeholder="Email address" required>
+          <select name="interest" required>
+            <option value="">I am interested in…</option>
+            <option>Volunteering</option>
+            <option>Donations</option>
+            <option>Partnership</option>
+            <option>General Inquiry</option>
+          </select>
+          <textarea name="message" rows="3" placeholder="Your message…" required></textarea>
+          <button type="submit">Send Message</button>
+          <p class="form-msg" id="formMsg"></p>
+        </form>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 BintiCare Foundation. All Rights Reserved.</p>
+      <p>Developed by <strong>Baba Nile Digital Africa</strong></p>
+    </div>
+  </div>
+</footer>
+
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+/* ============================================================
+   NAV — identical to index.html
+   ============================================================ */
+const burger   = document.getElementById('navBurger');
+const navLinks = document.getElementById('navLinks');
+const header   = document.getElementById('navHeader');
+
+burger.addEventListener('click', () => {
+  burger.classList.toggle('open');
+  navLinks.classList.toggle('open');
+});
+function navDD(id) {
+  const dd = document.getElementById(id);
+  if (window.innerWidth <= 768) {
+    document.querySelectorAll('.nav-drop').forEach(d => { if (d.id !== id) d.classList.remove('open'); });
+    dd.classList.toggle('open');
+  }
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('.nav-drop') && window.innerWidth > 768)
+    document.querySelectorAll('.nav-drop').forEach(d => d.classList.remove('open'));
+  if (!e.target.closest('.nav-header') && window.innerWidth <= 768) {
+    navLinks.classList.remove('open');
+    burger.classList.remove('open');
+    document.querySelectorAll('.nav-drop').forEach(d => d.classList.remove('open'));
+  }
+});
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+const revealEls = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+revealEls.forEach(el => revealObs.observe(el));
+
+/* ============================================================
+   PARTNER LOGO FALLBACK
+   — If the <img> fails to load, show the coloured badge instead
+   ============================================================ */
+document.querySelectorAll('.partner-logo-link img').forEach(img => {
+  img.addEventListener('error', function() {
+    this.style.display = 'none';
+    const fb = this.nextElementSibling;
+    if (fb && fb.classList.contains('partner-logo-fallback')) {
+      fb.style.display = 'flex';
+    }
+  });
+});
+
+/* ============================================================
+   PARTNER FORM
+   ============================================================ */
+document.getElementById('partnerForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const btn = e.target.querySelector('.btn-submit');
+  btn.textContent = 'Submitting…';
+  setTimeout(() => {
+    btn.innerHTML = 'Submit Enquiry <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="display:inline-block;margin-left:6px;vertical-align:-3px"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+    document.getElementById('partnerSuccess').style.display = 'block';
+    e.target.reset();
+  }, 1500);
+});
+
+/* ============================================================
+   CONTACT FORM (EmailJS)
+   ============================================================ */
+emailjs.init('YOUR_PUBLIC_KEY');
+const contactForm = document.getElementById('contactForm');
+const formMsg     = document.getElementById('formMsg');
+contactForm.addEventListener('submit', e => {
+  e.preventDefault();
+  formMsg.textContent = 'Sending…';
+  emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', contactForm)
+    .then(() => {
+      formMsg.textContent = 'Message sent — thank you!';
+      formMsg.style.color = '#4ade80';
+      contactForm.reset();
+    })
+    .catch(() => {
+      formMsg.textContent = 'Failed to send. Please try again.';
+      formMsg.style.color = '#f87171';
+    });
+});
+</script>
+
+</body>
+</html>

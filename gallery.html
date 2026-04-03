@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery — BintiCare Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root {
+  --rose:        #e8265e;
+  --rose-light:  #ff6b9d;
+  --rose-pale:   #fff0f5;
+  --rose-muted:  rgba(232,38,94,0.08);
+  --ink:         #0e0810;
+  --ink-soft:    #3d2b36;
+  --ink-muted:   #7a6570;
+  --cream:       #fdfaf8;
+  --white:       #ffffff;
+  --border:      rgba(14,8,16,0.08);
+  --border-rose: rgba(232,38,94,0.2);
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+
+  --nav-h: 72px;
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 36px;
+
+  --shadow-sm:   0 2px 12px rgba(14,8,16,0.06);
+  --shadow-md:   0 8px 32px rgba(14,8,16,0.10);
+  --shadow-lg:   0 20px 60px rgba(14,8,16,0.14);
+  --shadow-rose: 0 12px 40px rgba(232,38,94,0.22);
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: var(--font-body); }
+
+/* ============================================================
+   UTILITY
+   ============================================================ */
+.container { width: 90%; max-width: 1200px; margin: auto; }
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rose);
+  padding: 5px 14px;
+  background: var(--rose-muted);
+  border-radius: 30px;
+  margin-bottom: 18px;
+}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.nav-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: var(--nav-h);
+  background: rgba(253,250,248,0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+  transition: box-shadow 0.3s;
+}
+.nav-header.scrolled { box-shadow: var(--shadow-md); }
+.nav-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.nav-logo img { height: 42px; width: auto; }
+.nav-logo-text {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+}
+.nav-logo-text span { color: var(--rose); }
+.nav-links { display: flex; align-items: center; gap: 2px; list-style: none; }
+.nav-links li { position: relative; }
+.nav-links a,
+.nav-drop-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  padding: 8px 14px;
+  border-radius: var(--r-sm);
+  border: none;
+  background: none;
+  font-family: var(--font-body);
+  transition: background 0.2s, color 0.2s;
+}
+.nav-links a:hover, .nav-drop-btn:hover, .nav-links a.active { background: var(--rose-muted); color: var(--rose); }
+.nav-links a.active { font-weight: 600; }
+.nav-chevron { width: 13px; height: 13px; transition: transform 0.25s; }
+.nav-drop.open .nav-chevron { transform: rotate(180deg); }
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 190px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.nav-drop:hover .nav-dropdown,
+.nav-drop.open .nav-dropdown { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.nav-dropdown a { font-size: 14px; padding: 10px 14px; border-radius: 8px; color: var(--ink-soft); }
+.nav-dropdown a:hover { background: var(--rose-muted); color: var(--rose); }
+.nav-cta {
+  padding: 10px 22px;
+  background: var(--rose);
+  color: var(--white) !important;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 14px;
+  margin-left: 10px;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s !important;
+  box-shadow: 0 4px 16px rgba(232,38,94,0.3);
+}
+.nav-cta:hover { background: #c91f52 !important; transform: translateY(-1px) !important; box-shadow: var(--shadow-rose) !important; }
+.nav-burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 42px; height: 42px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  border-radius: var(--r-sm);
+  padding: 0;
+}
+.nav-burger span {
+  display: block;
+  width: 18px; height: 2px;
+  background: var(--ink);
+  border-radius: 2px;
+  transition: transform 0.28s, opacity 0.28s;
+  transform-origin: center;
+}
+.nav-burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-burger.open span:nth-child(2) { opacity: 0; }
+.nav-burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+@media (max-width: 768px) {
+  .nav-burger { display: flex; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: var(--nav-h); left: 0; right: 0;
+    flex-direction: column; align-items: stretch;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px 20px; gap: 2px;
+    box-shadow: var(--shadow-md);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a, .nav-drop-btn { padding: 13px 16px; font-size: 15px; border-radius: var(--r-sm); justify-content: space-between; }
+  .nav-drop { width: 100%; }
+  .nav-dropdown {
+    position: static; opacity: 1; transform: none; pointer-events: none;
+    box-shadow: none; border: none; background: rgba(232,38,94,0.04);
+    border-radius: var(--r-sm); margin: 3px 0 6px;
+    max-height: 0; overflow: hidden; transition: max-height 0.3s ease; padding: 0 6px;
+  }
+  .nav-drop.open .nav-dropdown { pointer-events: auto; max-height: 300px; padding: 6px; }
+  .nav-cta { margin: 8px 0 4px; border-radius: var(--r-sm) !important; text-align: center; justify-content: center; }
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 15px 32px;
+  background: var(--rose); color: var(--white);
+  font-size: 14px; font-weight: 600;
+  border-radius: 50px; border: none;
+  box-shadow: var(--shadow-rose);
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+.btn-primary:hover { background: #c91f52; transform: translateY(-2px); box-shadow: 0 18px 50px rgba(232,38,94,0.3); }
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 15px 32px;
+  background: transparent; color: var(--ink);
+  font-size: 14px; font-weight: 600;
+  border-radius: 50px; border: 1.5px solid var(--border);
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+}
+.btn-outline:hover { border-color: var(--rose); color: var(--rose); transform: translateY(-2px); background: var(--rose-muted); }
+
+/* ============================================================
+   PAGE HERO
+   ============================================================ */
+.page-hero {
+  position: relative;
+  min-height: calc(60vh - var(--nav-h));
+  display: flex; align-items: center;
+  overflow: hidden;
+  background: var(--cream);
+}
+.page-hero-img { position: absolute; inset: 0; z-index: 0; }
+.page-hero-img img { width: 100%; height: 100%; object-fit: cover; opacity: 0.18; }
+.page-hero-img::after {
+  content: "";
+  position: absolute; inset: 0;
+ background: linear-gradient(
+  105deg,
+  rgba(253, 250, 248, 0.8) 40%,
+  hsla(20, 4%, 84%, 0.65) 100%
+);
+}
+.page-hero-body { position: relative; z-index: 1; padding: 90px 0 70px; }
+.page-hero-eyebrow {
+  font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+  font-weight: 600; color: var(--rose); margin-bottom: 20px;
+  opacity: 0; animation: fadeUp 0.7s 0.1s forwards;
+}
+.page-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 700; line-height: 1.05;
+  color: var(--ink); max-width: 700px; margin-bottom: 24px;
+  opacity: 0; animation: fadeUp 0.7s 0.25s forwards;
+}
+.page-hero h1 em { font-style: italic; color: var(--rose); }
+.page-hero-desc {
+  font-size: 17px; color: var(--ink-muted);
+  max-width: 520px; line-height: 1.9; margin-bottom: 36px;
+  opacity: 0; animation: fadeUp 0.7s 0.4s forwards;
+}
+.page-hero-actions {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  opacity: 0; animation: fadeUp 0.7s 0.55s forwards;
+}
+
+/* ============================================================
+   FILTER BAR
+   ============================================================ */
+.gallery-section { padding: 100px 0 120px; background: var(--cream); }
+
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 56px;
+}
+.filter-btn {
+  padding: 9px 20px;
+  border-radius: 30px;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  transition: all 0.2s;
+  box-shadow: var(--shadow-sm);
+}
+.filter-btn:hover { border-color: var(--border-rose); color: var(--rose); background: var(--rose-muted); }
+.filter-btn.active {
+  background: var(--rose);
+  color: var(--white);
+  border-color: var(--rose);
+  box-shadow: var(--shadow-rose);
+}
+.filter-count {
+  display: inline-block;
+  font-size: 11px;
+  background: rgba(255,255,255,0.25);
+  border-radius: 20px;
+  padding: 1px 7px;
+  margin-left: 4px;
+}
+.filter-btn.active .filter-count { background: rgba(255,255,255,0.25); }
+.filter-btn:not(.active) .filter-count { background: var(--rose-muted); color: var(--rose); }
+
+/* ============================================================
+   MASONRY GALLERY GRID
+   ============================================================ */
+.gallery-grid {
+  columns: 3;
+  column-gap: 18px;
+}
+
+.gallery-item {
+  break-inside: avoid;
+  margin-bottom: 18px;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  background: var(--white);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.gallery-item:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+
+.gallery-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.6s ease;
+}
+.gallery-item:hover img { transform: scale(1.04); }
+
+/* Overlay */
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(14,8,16,0.75) 0%, rgba(14,8,16,0.1) 50%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 22px;
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-overlay-cat {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--rose);
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+  align-self: flex-start;
+}
+.gallery-overlay-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.25;
+  margin-bottom: 4px;
+}
+.gallery-overlay-date {
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+}
+/* Zoom icon */
+.gallery-zoom {
+  position: absolute;
+  top: 14px; right: 14px;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0;
+  transition: opacity 0.35s ease, background 0.2s;
+}
+.gallery-item:hover .gallery-zoom { opacity: 1; }
+.gallery-zoom:hover { background: var(--rose); }
+.gallery-zoom svg { width: 16px; height: 16px; stroke: var(--white); fill: none; stroke-width: 2; stroke-linecap: round; }
+
+/* hidden items */
+.gallery-item.hidden {
+  display: none;
+}
+
+/* ============================================================
+   LIGHTBOX
+   ============================================================ */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(14,8,16,0.92);
+  backdrop-filter: blur(16px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.lightbox.open { display: flex; }
+
+.lightbox-inner {
+  position: relative;
+  max-width: 960px;
+  width: 100%;
+  animation: lbIn 0.32s cubic-bezier(0.4,0,0.2,1) both;
+}
+@keyframes lbIn {
+  from { opacity: 0; transform: scale(0.93); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.lightbox-img-wrap {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--ink);
+  box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+}
+.lightbox-img-wrap img {
+  width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+  display: block;
+}
+
+.lightbox-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 4px 0;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+ 
+.lightbox-info-cat {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--rose-light);
+  margin-bottom: 4px;
+}
+.lightbox-info-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.2;
+}
+.lightbox-info-date { font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 3px; }
+.lightbox-counter { font-size: 13px; color: rgba(255,255,255,0.4); }
+
+/* Close */
+.lightbox-close {
+  position: absolute;
+  top: -16px; right: -16px;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--rose);
+  border: none;
+  color: var(--white);
+  font-size: 20px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-rose);
+  transition: background 0.2s, transform 0.15s;
+  z-index: 2;
+}
+.lightbox-close:hover { background: #c91f52; transform: scale(1.1); }
+
+/* Nav arrows */
+.lightbox-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s, transform 0.15s;
+  z-index: 2;
+}
+.lightbox-arrow:hover { background: var(--rose); border-color: var(--rose); transform: translateY(-50%) scale(1.08); }
+.lightbox-arrow svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2.5; stroke-linecap: round; }
+.lightbox-prev { left: -64px; }
+.lightbox-next { right: -64px; }
+
+/* ============================================================
+   LOAD MORE
+   ============================================================ */
+.load-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 56px;
+}
+
+/* ============================================================
+   STATS STRIP
+   ============================================================ */
+.stats-strip {
+  padding: 80px 0;
+  background: var(--ink);
+  position: relative;
+  overflow: hidden;
+}
+.stats-strip::before {
+  content: "";
+  position: absolute;
+  top: -200px; right: -200px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(232,38,94,0.15), transparent 70%);
+}
+.stats-strip::after {
+  content: "";
+  position: absolute;
+  bottom: -200px; left: -200px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(232,38,94,0.1), transparent 70%);
+}
+.stats-strip-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+  flex-wrap: wrap;
+  text-align: center;
+}
+.strip-stat-num {
+  font-family: var(--font-display);
+  font-size: 52px;
+  font-weight: 700;
+  color: var(--rose-light);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.strip-stat-lbl { font-size: 14px; color: rgba(255,255,255,0.5); }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer { background: var(--ink); color: var(--white); padding: 80px 0 0; }
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1.5fr;
+  gap: 60px;
+  padding-bottom: 60px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.footer-brand-name { font-family: var(--font-display); font-size: 24px; font-weight: 700; margin-bottom: 12px; }
+.footer-brand-name span { color: var(--rose); }
+.footer-brand-desc { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.8; max-width: 240px; }
+.footer-socials { display: flex; gap: 10px; margin-top: 24px; }
+.social-btn {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(255,255,255,0.12); border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.5);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.social-btn:hover { background: var(--rose); color: var(--white); border-color: var(--rose); }
+.footer-col h4 { font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 20px; font-weight: 600; }
+.footer-col a { display: block; font-size: 14px; color: rgba(255,255,255,0.6); margin-bottom: 10px; transition: color 0.2s; }
+.footer-col a:hover { color: var(--rose-light); }
+.footer-form { display: flex; flex-direction: column; gap: 10px; }
+.footer-form input,
+.footer-form select,
+.footer-form textarea {
+  padding: 11px 14px;
+  border: 1px solid rgba(255,255,255,0.1); border-radius: var(--r-sm);
+  background: rgba(255,255,255,0.05); color: var(--white);
+  font-size: 13px; font-family: var(--font-body); outline: none;
+  transition: border-color 0.2s;
+}
+.footer-form input::placeholder, .footer-form textarea::placeholder { color: rgba(255,255,255,0.3); }
+.footer-form input:focus, .footer-form select:focus, .footer-form textarea:focus { border-color: var(--rose); }
+.footer-form select option { background: var(--ink); }
+.footer-form textarea { resize: none; }
+.footer-form button {
+  padding: 12px; background: var(--rose); color: var(--white);
+  border: none; border-radius: var(--r-sm);
+  font-size: 14px; font-weight: 600; font-family: var(--font-body);
+  transition: background 0.2s;
+}
+.footer-form button:hover { background: #c91f52; }
+.form-msg { font-size: 13px; color: rgba(255,255,255,0.4); }
+.footer-bottom {
+  padding: 20px 0;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 10px;
+}
+.footer-bottom p { font-size: 13px; color: rgba(255,255,255,0.3); }
+.footer-bottom strong { color: rgba(255,255,255,0.5); }
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: 0.1s; }
+.reveal-d2 { transition-delay: 0.2s; }
+.reveal-d3 { transition-delay: 0.3s; }
+.reveal-d4 { transition-delay: 0.4s; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1100px) {
+  .gallery-grid { columns: 2; }
+  .lightbox-prev { left: -52px; }
+  .lightbox-next { right: -52px; }
+}
+@media (max-width: 768px) {
+  .gallery-grid { columns: 1; }
+  .lightbox-prev { left: 8px; }
+  .lightbox-next { right: 8px; }
+  .lightbox-close { top: 8px; right: 8px; }
+  .page-hero-actions { flex-direction: column; }
+  .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .stats-strip-inner { gap: 40px; }
+  .filter-bar { gap: 8px; }
+}
+@media (max-width: 480px) {
+  .filter-btn { padding: 8px 14px; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVBAR
+     ============================================================ -->
+<header class="nav-header" id="navHeader">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="binti logo.jpg" alt="BintiCare" onerror="this.style.display='none'">
+      <span class="nav-logo-text">Binti<span>Care</span></span>
+    </a>
+    <button class="nav-burger" id="navBurger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li class="nav-drop" id="nd1">
+        <button class="nav-drop-btn" onclick="navDD('nd1')">
+          Who We Are
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="nav-dropdown">
+          <a href="About.html">About Us</a>
+          <a href="team.html">Our Team</a>
+          <a href="partners.html">Our Partners</a>
+        </div>
+      </li>
+      <li class="nav-drop" id="nd2">
+        <button class="nav-drop-btn" onclick="navDD('nd2')">
+          What We Do
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="nav-dropdown">
+          <a href="index.html#programs">Our Programs</a>
+          <a href="gallery.html">Our Gallery</a>
+        </div>
+      </li>
+      <li><a href="news.html">News</a></li>
+       
+      <li><a href="index.html#donate" class="nav-cta">Support Us</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ============================================================
+     PAGE HERO
+     ============================================================ -->
+<section class="page-hero">
+  <div class="page-hero-img">
+    <img src="https://scontent.fnbo19-2.fna.fbcdn.net/v/t39.30808-6/539754262_813980417627405_6612251560827008417_n.jpg?stp=dst-jpg_s1080x2048_tt6&_nc_cat=105&ccb=1-7&_nc_sid=127cfc&_nc_ohc=VTOXWXgTUewQ7kNvwEkgcYM&_nc_oc=AdqSLmwuD-bb53N8CaTxngo8WvxlTLf-4zS9-Y5yQM6JDZ4FNiphU3usIGLPAroEE1Af5QNwjuYBa4ytYIJqL7E4&_nc_zt=23&_nc_ht=scontent.fnbo19-2.fna&_nc_gid=AKHfYqsgC_3j5czVlCNhBQ&_nc_ss=7a3a8&oh=00_Af2l_sIrKAbzOxoZXqL0gXX-avdqdDvbT0EHSHYAOugq6Q&oe=69D442AB" alt="BintiCare Gallery">
+  </div>
+  <div class="container page-hero-body">
+    <p class="page-hero-eyebrow">BintiCare Foundation — Our Impact in Pictures</p>
+    <h1>A Gallery of <em>Changed</em> Lives</h1>
+    <p class="page-hero-desc">Every photograph here is a testimony — of a girl who found her voice, a community that shifted, and a future that became possible because someone cared enough to act.</p>
+    <div class="page-hero-actions">
+      <a href="index.html#donate" class="btn-primary">
+        Donate Now
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a href="index.html#programs" class="btn-outline">
+        See Our Programs
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     GALLERY SECTION
+     ============================================================ -->
+<section class="gallery-section">
+  <div class="container">
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar reveal">
+      <button class="filter-btn active" data-filter="all">All <span class="filter-count" id="countAll">20</span></button>
+      <button class="filter-btn" data-filter="outreach">Outreach <span class="filter-count" id="countOutreach">6</span></button>
+      <button class="filter-btn" data-filter="education">Education <span class="filter-count" id="countEducation">5</span></button>
+      <button class="filter-btn" data-filter="uniform">Uniform A Child <span class="filter-count" id="countUniform">4</span></button>
+      <button class="filter-btn" data-filter="mentorship">Mentorship <span class="filter-count" id="countMentorship">3</span></button>
+      <button class="filter-btn" data-filter="nutrition">Nutrition <span class="filter-count" id="countNutrition">2</span></button>
+    </div>
+
+    <!-- MASONRY GRID -->
+    <div class="gallery-grid" id="galleryGrid">
+
+      <!-- Item 1 -->
+      <div class="gallery-item reveal" data-cat="uniform" data-title="Uniform Distribution Day" data-date="March 2026">
+        <img src="https://scontent.fnbo15-1.fna.fbcdn.net/v/t39.30808-6/495341946_1117208323755948_8446727793723415979_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeGn2wlbU3lQfxRFncfUQyxRURn3aHjln-NRGfdoeOWf4_NHzfZBL8EN_hQEwhTgSaIe3QLgJTbv0vrknM7SFuIQ&_nc_ohc=Jmdl8UuTNPAQ7kNvwHQaXEl&_nc_oc=AdpgrX_QjqqtGWwPMBzH7c2ybO_FO8Q2C-3uPOLcXRsFTy_GJAVVnjZL4mutKA4k1p4&_nc_pt=5&_nc_zt=23&_nc_ht=scontent.fnbo15-1.fna&_nc_gid=Qtz5DYa2ob-UdzX3YEUkTw&_nc_ss=7a3a8&oh=00_Af2LcX7dCZ195qSW2NjdR0clyMJo9iKSBVntaSo0JRJ5FQ&oe=69D37B0A" alt="Uniform Distribution">
+        <div class="gallery-overlay">
+          <span class="gallery-overlay-cat">Uniform A Child</span>
+          <div class="gallery-overlay-title">Uniform Distribution Day</div>
+          <div class="gallery-overlay-date">March 2026</div>
+        </div>
+        <button class="gallery-zoom" aria-label="View full image">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </button>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="gallery-item reveal reveal-d1" data-cat="outreach" data-title="Community Empowerment Session" data-date="February 2026">
+        <img src="https://scontent.fnbo19-2.fna.fbcdn.net/v/t39.30808-6/539754262_813980417627405_6612251560827008417_n.jpg?stp=dst-jpg_s1080x2048_tt6&_nc_cat=105&ccb=1-7&_nc_sid=127cfc&_nc_ohc=VTOXWXgTUewQ7kNvwEkgcYM&_nc_oc=AdqSLmwuD-bb53N8CaTxngo8WvxlTLf-4zS9-Y5yQM6JDZ4FNiphU3usIGLPAroEE1Af5QNwjuYBa4ytYIJqL7E4&_nc_zt=23&_nc_ht=scontent.fnbo19-2.fna&_nc_gid=AKHfYqsgC_3j5czVlCNhBQ&_nc_ss=7a3a8&oh=00_Af2l_sIrKAbzOxoZXqL0gXX-avdqdDvbT0EHSHYAOugq6Q&oe=69D442AB" alt="Community session">
+        <div class="gallery-overlay">
+          <span class="gallery-overlay-cat">Outreach</span>
+          <div class="gallery-overlay-title">Community Empowerment Session</div>
+          <div class="gallery-overlay-date">February 2026</div>
+        </div>
+        <button class="gallery-zoom" aria-label="View full image">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </button>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="gallery-item reveal reveal-d2" data-cat="education" data-title="Girls Back in the Classroom" data-date="January 2026">
+        <img src="https://scontent.fnuu2-1.fna.fbcdn.net/v/t39.30808-6/545778374_823649519993828_3843750823463408873_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeFJwxMxFmGLrmyacvT8rlk5eP-kx6M5pKd4_6THozmkpxoplVhE0P1VKoDRSr2eBbo-j9TQ2896E7ZIFU6h1WIC&_nc_ohc=f3iiYTME3eoQ7kNvwHmcHgi&_nc_oc=AdqtkiZ1CZZS2lltqt0IlggS-rectG_X_TUdsCk2VL2MOpEvLyyWJSwZDgudoma1DY8&_nc_pt=5&_nc_zt=23&_nc_ht=scontent.fnuu2-1.fna&_nc_gid=gxv0Xa-figmQ0CxgDt1E1w&_nc_ss=7a3a8&oh=00_Af1QKYnciKYkeCHmK3-PLTKj5hk_FQucmsVkrEQ584lHTw&oe=69D52C0A">
+        <div class="gallery-overlay">
+          <span class="gallery-overlay-cat">Education</span>
+          <div class="gallery-overlay-title">Girls Back in the Classroom</div>
+          <div class="gallery-overlay-date">January 2026</div>
+        </div>
+        <button class="gallery-zoom" aria-label="View full image">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </button>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="gallery-item reveal" data-cat="mentorship" data-title="Mentorship Workshop — Nairobi" data-date="December 2025">
+        <img src="https://scontent.fnbo19-1.fna.fbcdn.net/v/t39.30808-6/518342308_782691474089633_6276446733781745099_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=13d280&_nc_ohc=T0VvPSWNEsgQ7kNvwE8aZ4B&_nc_oc=AdqYRMVsM1W9gsG_MPNtekiGo08u6BcWl-jipPk75bz2Lfyl_KbeTBYWSSLoHT-DoBE&_nc_zt=23&_nc_ht=scontent.fnbo19-1.fna&_nc_gid=KCxOgtXR9I0ftFHOItxBtQ&_nc_ss=7a3a8&oh=00_Af0n5rq9ztgVlcY66gmXj2Q5bJGsnw0Pqrj1yp38In2Uiw&oe=69D30AFD" alt="Mentorship workshop">
+        <div class="gallery-overlay">
+          <span class="gallery-overlay-cat">Mentorship</span>
+          <div class="gallery-overlay-title">Mentorship Workshop — Nairobi</div>
+          <div class="gallery-overlay-date">December 2025</div>
+        </div>
+        <button class="gallery-zoom" aria-label="View full image">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </button>
+      </div>
+
+      <!-- Item 5 -->
+      <div class="gallery-item reveal reveal-d1" data-cat="outreach" data-title="Annual Girls Summit 2026" data-date="February 2026">
+        <img src="https://scontent.fnbo15-1.fna.fbcdn.net/v/t39.30808-6/621729911_928217679537011_930795371045951732_n.jpg?stp=dst-jpg_s1080x2048_tt6&_nc_cat=101&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeHyUM7SoBXWOvq2bx_V6axBsZLpm8VCFVWxkumbxUIVVeq9YQ1eRMC7hpcUFjeTsHMK3EU4UNnZxmIAyjb7T4Wj&_nc_ohc=DaH9RsAWthkQ7kNvwHCPiTt&_nc_oc=AdpMddCvR0H0oyWmenGE_Wlv08X9KGwTAK2wDvAY5VT6oL0MnNeYFs1eDimSCkWyp2E&_nc_pt=5&_nc_zt=23&_nc_ht=scontent.fnbo15-1.fna&_nc_gid=KZ22SF18k1Fjvk0bldDWMg&_nc_ss=7a3a8&oh=00_Af0LWturplsBL3Yp-9_Gx5dRjkQVkCL0MFoR0aZvMyHd-Q&oe=69D370D7" alt="Girls Summit">
+        <div class="gallery-overlay">
+          <span class="gallery-overlay-cat">Outreach</span>
+          <div class="gallery-overlay-title">Annual Girls Summit 2026</div>
+          <div class="gallery-overlay-date">February 2026</div>
+        </div>
+        <button class="gallery-zoom" aria-label="View full image">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </button>
+      </div>
+
+      <!-- Item 6 -->
+      <div class="gallery-item reveal reveal-d2" data-cat="education" data-title="School Supplies Drive" data-date="November 2025">
+        <img src="https://scontent.fnbo19-1.fna.fbcdn.net/v/t39.30808-6/600334314_1298258278984284_4382419114012999835_n.jpg?stp=dst-jpg_s552x414_tt6&_nc_cat=100&ccb=1-7&_nc_sid=a934a8&_nc_eui2=AeGClqcHXhYswAAc2Ve8O8O0ptrSwfMekeum2tLB8x6R6_Gv2CxqGQxp_w8PhvauO3IHImB6qCy0G8JWZDpb8ac-&_nc_ohc=tWuPOP8Sio4Q7kNvwFq1wA7&_nc_oc=Adr8xw2eEKTXjBMopVAzGP_XpfJp_-1kBgHUucVf6yKmeOMFYWEMd13t96WmFJvQzUFKc0YUcPDUt7cvme1SB41W&_nc_zt=23&_nc_ht=scontent.fnbo19-1.fna&_nc_gid=jX7QiMgPhZqCOV2mZ23CYg&_nc_ss=7a3a8&oh=00_Af30lqLK-oVFsHsACEfNWa3XopXeLMkqKvGoQXitH2uygQ&oe=69D4521B" alt="School supplies">
+        <div class="gallery-overlay">
+          <span class="gallery-overlay-cat">Education</span>
+          <div class="gallery-overlay-title">School Supplies Drive</div>
+          <div class="gallery-overlay-date">November 2025</div>
+        </div>
+        <button class="gallery-zoom" aria-label="View full image">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </button>
+      </div>
+
+      <!-- Item 7 -->
+      <div class="gallery-item reveal" data-cat="outreach" data-title="Pad Training Program" data-date="January 2026">
+        <img src="https://scontent.fnbo19-2.fna.fbcdn.net/v/t39.30808-6/589886930_889224206769692_5637840360485389138_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=127cfc&_nc_ohc=SPmYiGGTWckQ7kNvwHx8JC5&_nc_oc=AdoCR7nsM5vkh64mD4oan8dWF3J3YKBXIAzKa_n8BCuEEXb6raWLxdv-QCztsoRz0Is3wRd9YFNHrtc7Iqu15kKZ&_nc_zt=23&_nc_ht=scontent.fnbo19-2.fna&_nc_gid=a92xGmKTdOp2ROFWwLcE8A&_nc_ss=7a3a8&oh=00_Af0I4t5nGXXAAE2amGsY7k3LRvvKPYQUL9WydK4qeIxZrQ&oe=69D45C4C" alt="Pad training">
+        <div class="gallery-overlay">
+          <span class="gallery-overlay-cat">Outreach</span>
+          <div class="gallery-overlay-title">Pad Training Program</div>
+          <div class="gallery-overlay-date">January 2026</div>
+        </div>
+        <button class="gallery-zoom" aria-label="View full image">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </button>
+      </div>
+
+      <!-- Item 8 -->
+      <div class="gallery-item reveal reveal-d1" data-cat="nutrition" data-title="Lishe Kwa Mtoto — Feeding Program" data-date="October 2025">
+        <img src="https://scontent.fnbo19-1.fna.fbcdn.net/v/t39.30808-6/616179509_1324639099679535_4443762966281425013_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeHpsHHecw1oyF7B6XrvnmBPNU3lxdMvmUU1TeXF0y-ZRVzJs6_uaG2XrOKwlOb467F0mR6m-QFhsKK821MDjHe9&_nc_ohc=jXHnDt0GnokQ7kNvwFflIRZ&_nc_oc=AdqzKN5TOCuFZGLnN-HvmPZc-GVEY-lQe-qMZ7tuxtB28mfFbx0ax23808l_POaXiBotwBXPhIiC4hBFac3bHVfP&_nc_zt=23&_nc_ht=scontent.fnbo19-1.fna&_nc_gid=2nu-TXZ0UBOSYygOFRqd1Q&_nc_ss=7a3a8&oh=00_Af3lJXQErLmdq-eTBeCEVX9KAvkZwMjfmPKwhN5cDM-ApQ&oe=69D46CC8" alt="Nutrition program">
+        <div class="gallery-overlay">
+          <span class="gallery-overlay-cat">Nutrition</span>
+          <div class="gallery-overlay-title">Lishe Kwa Mtoto — Feeding Program</div>
+          <div class="gallery-overlay-date">October 2025</div>
+        </div>
+        <button class="gallery-zoom" aria-label="View full image">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </button>
+      </div>
+
+      <!-- Item 9 -->
+      <div class="gallery-item reveal reveal-d2" data-cat="outreach" data-title="Community Medical Camp" data-date="December 2025">
+        <img src="https://scontent.fnbo15-1.fna.fbcdn.net/v/t39.30808-6/617116660_925057259853053_646089834711078155_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeFSpgY8iyUuaTVVjTbcpqMtEG8ctWWy_ysQbxy1ZbL_KxV20-FKWsMet-hDMAGjkOgVzkJmK5sRREtC0ur_zumz&_nc_ohc=GgLa9SlLvZ8Q7kNvwHFEI7q&_nc_oc=AdqzsrM7KtPR4Lr43zsn3AOSVPyCl2z1cCUJYzLYrTR06pKM_N2BE6BwIXIRZ_O0Sas&_nc_pt=5&_nc_zt=23&_nc_ht=scontent.fnbo15-1.fna&_nc_gid=h6bTla5IH4uaB0Hs6I4I6Q&_nc_ss=7a3a8&oh=00_Af0nelAfONp2eeJhIZtMUCV0L84iGaKgB5aRjDVg-PkDDg&oe=69D3875F" alt="Medical camp">
+        <div class="gallery-overlay">
+          <span class="gallery-overlay-cat">Outreach</span>
+          <div class="gallery-overlay-title">Community Medical Camp</div>
+          <div class="gallery-overlay-date">December 2025</div>
+        </div>
+        <button class="gallery-zoom" aria-label="View full image">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </button>
+      </div>
+
+      <!-- Item 10 -->
+      <div class="gallery-item reveal" data-cat="uniform" data-title="Girls Receiving Their Kits" data-date="March 2026">
+        <img src="https://scontent.fnbo15-1.fna.fbcdn.net/v/t39.30808-6/615871091_926779653014147_1581618522427530638_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeHpm_j2IrF3aimcYkoUxVxfSvSmrNP9645K9Kas0_3rjsybZKEWvVRQp4Vd6bVMyXbRNSDTJgGGhO_-11BaktrV&_nc_ohc=W95oHwTimTIQ7kNvwEG8dLZ&_nc_oc=AdrTgdFNjUI2wQ02lKGwZTkDcyk2l2-ufsnL6mwdUVlFraVLZ_EbqTVpg5CuM5JGmhw&_nc_pt=5&_nc_zt=23&_nc_ht=scontent.fnbo15-1.fna&_nc_gid=cRsBg4yagl8MyekAWU0-eA&_nc_ss=7a3a8&oh=00_Af3fm2KIA-gHxTXijVtJ7LgFTSn0Zw2691CKsmR4yJ4noQ&oe=69D38722" alt="Girls receiving kits">
+        <div class="gallery-overlay">
+          <span class="gallery-overlay-cat">Uniform A Child</span>
+          <div class="gallery-overlay-title">Girls Receiving Their Kits</div>
+          <div class="gallery-overlay-date">March 2026</div>
+        </div>
+        <button class="gallery-zoom" aria-label="View full image">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </button>
+      </div>
+
+      <!-- Item 11 -->
+      <div class="gallery-item reveal reveal-d1" data-cat="mentorship" data-title="Teen Mother Support Program" data-date="November 2025">
+        <img src="https://scontent.fnbo15-1.fna.fbcdn.net/v/t39.30808-6/618638008_925057433186369_6667268482734881095_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeHJFf4Vn4xhgbNMg1MGLehADe7luj-Lr2wN7uW6P4uvbKvZ-k8KPDd5e9akcxmB-hozQtJ9o9UBHIx0bPftHXoB&_nc_ohc=ksyJJRs-47AQ7kNvwFrKFF2&_nc_oc=AdpHTuFJSArX9lMYd4WZ1ThhRFL23S22dRXJF9DEoAEZegEjTpsYw5DpSpBsszH-nIw&_nc_pt=5&_nc_zt=23&_nc_ht=scontent.fnbo15-1.fna&_nc_gid=KHQOQaL7RmEyVc5BCKCKgg&_nc_ss=7a3a8&oh=00_Af1KyyYsUDZHfrQABxzoLf0bSJkXX3wKK-R7VT91vxemfg&oe=69D35EDE" alt="Teen mother support">
+        <div class="gallery-overlay">
+          <span class="gallery-overlay-cat">Mentorship</span>
+          <div class="gallery-overlay-title">Teen Mother Support Program</div>
+          <div class="gallery-overlay-date">November 2025</div>
+        </div>
+        <button class="gallery-zoom" aria-label="View full image">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </button>
+      </div>
+
+      <!-- Item 12 -->
+      <div class="gallery-item reveal reveal-d2" data-cat="education" data-title="Learning Materials Handover" data-date="October 2025">
+        <img src="https://scontent.fnbo19-1.fna.fbcdn.net/v/t39.30808-6/486027893_693915976300517_4996054068734292054_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeGqH2ZxXNf45K33y8ZsPk139-iP7Gj0aZn36I_saPRpmTs_kXkEFgMoRpkVqf5W1y2WcJ6pJtBXUMBCXbhnu3Gw&_nc_ohc=qhrcI6tcPfgQ7kNvwHUSpvt&_nc_oc=AdqkmnX7GQYqS6LVgI1v0pnsYIo9_jkCpzXQ_P7Mil-kmSwE4Ebm0_SL1KZiYO7f6JhPGnCNdk6osXfPPmSafUQj&_nc_zt=23&_nc_ht=scontent.fnbo19-1.fna&_nc_gid=wCAuPSSf2dhIZazmTrNvHQ&_nc_ss=7a3a8&oh=00_Af1tobOcCQUyj6iscLBGBes8TpP820huEcOYEADsyURRbw&oe=69D300BE" alt="Learning materials">
+        <div class="gallery-overlay">
+          <span class="gallery-overlay-cat">Education</span>
+          <div class="gallery-overlay-title">Learning Materials Handover</div>
+          <div class="gallery-overlay-date">October 2025</div>
+        </div>
+        <button class="gallery-zoom" aria-label="View full image">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </button>
+      </div>
+
+      <!-- Item 13 -->
+      <div class="gallery-item reveal" data-cat="outreach" data-title="Prison Outreach Initiative" data-date="September 2025">
+        <img src="https://scontent.fnbo15-1.fna.fbcdn.net/v/t39.30808-6/596440549_900119522346827_849567478613709989_n.jpg?stp=cp6_dst-jpg_p960x960_tt6&_nc_cat=109&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeE0hivkQugvZQ9WwwqHjzO9VobL8n1Mbr1WhsvyfUxuvQaQxbLU71ZBk35aA0adqLEMovASEHhIDnPQDb9SoJxU&_nc_ohc=-WZ1CKVMrakQ7kNvwFp6fSp&_nc_oc=Ado_PCe6PYJpOEswYGUAfExci2FZIavVW4pRyrVTLDbH-1UlIKzIsOBt_lkfEgveQ5w&_nc_pt=5&_nc_zt=23&_nc_ht=scontent.fnbo15-1.fna&_nc_gid=jUXrjrjihqIVcp86WxGGzg&_nc_ss=7a3a8&oh=00_Af3KA7vpXov6RNH6r4m3Z1UKvdqeqOQ1CEld_GmcsV0xBw&oe=69D365DC" alt="Prison outreach">
+        <div class="gallery-overlay">
+          <span class="gallery-overlay-cat">Outreach</span>
+          <div class="gallery-overlay-title">Prison Outreach Initiative</div>
+          <div class="gallery-overlay-date">September 2025</div>
+        </div>
+        <button class="gallery-zoom" aria-label="View full image">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </button>
+      </div>
+
+      <!-- Item 14 -->
+      <div class="gallery-item reveal reveal-d1" data-cat="uniform" data-title="First Day of School — With Dignity" data-date="January 2026">
+        <img src="https://scontent.fnbo15-1.fna.fbcdn.net/v/t39.30808-6/623386216_931556169203162_7570062678470910698_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeEjtA_kDwngJ_Bte2hG7HHjecu-9CJZahJ5y770IllqEiwMTCd1YfcujH4qzdDB0Ejg8PW5EyU-gOXWZK8AJOPK&_nc_ohc=9OnJS6tQCaIQ7kNvwGVHgtA&_nc_oc=AdoszZUZOo1EFqGsvcJZpAwGjVbU049mnvIt6VQgjaYr1Ys6_wFYtyAsOt0ZtY-lPOc&_nc_pt=5&_nc_zt=23&_nc_ht=scontent.fnbo15-1.fna&_nc_gid=7dRInn1YVUPEkGR4ShTgzQ&_nc_ss=7a3a8&oh=00_Af0qNIVYBU0UDxbLeI5wKae4vsg0muMO50YmH8pII7pWyg&oe=69D37B57" alt="First day of school">
+        <div class="gallery-overlay">
+          <span class="gallery-overlay-cat">Uniform A Child</span>
+          <div class="gallery-overlay-title">First Day of School — With Dignity</div>
+          <div class="gallery-overlay-date">January 2026</div>
+        </div>
+        <button class="gallery-zoom" aria-label="View full image">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </button>
+      </div>
+
+      <!-- Item 15 -->
+      <div class="gallery-item reveal reveal-d2" data-cat="education" data-title="Scholarship Handover Ceremony" data-date="August 2025">
+        <img src="https://scontent.fnbo19-2.fna.fbcdn.net/v/t39.30808-6/497490245_730865839272197_671182098417977772_n.jpg?stp=dst-jpg_p960x960_tt6&_nc_cat=106&ccb=1-7&_nc_sid=13d280&_nc_ohc=rfYK6DHcGOkQ7kNvwF8GE8c&_nc_oc=AdpPdFHySKhIne9h3UL7LI8wYxHJnfrW2qBrlKpU1Fd8xw5Tlhnz5ih6_7o5hb9YHww&_nc_zt=23&_nc_ht=scontent.fnbo19-2.fna&_nc_gid=UKfbaGzJQ4rIuSrKFIxH6A&_nc_ss=7a3a8&oh=00_Af1uQG03S9aKQsMm2aar_0w3NuneBJRWFhU5Japm8Tw95w&oe=69D2FF01" alt="Scholarship ceremony">
+        <div class="gallery-overlay">
+          <span class="gallery-overlay-cat">Education</span>
+          <div class="gallery-overlay-title">Scholarship Handover Ceremony</div>
+          <div class="gallery-overlay-date">August 2025</div>
+        </div>
+        <button class="gallery-zoom" aria-label="View full image">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </button>
+      </div>
+
+      <!-- Item 16 -->
+      <div class="gallery-item reveal" data-cat="mentorship" data-title="Leadership Skills Training" data-date="July 2025">
+        <img src="https://scontent.fnbo19-1.fna.fbcdn.net/v/t39.30808-6/486027893_693915976300517_4996054068734292054_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeGqH2ZxXNf45K33y8ZsPk139-iP7Gj0aZn36I_saPRpmTs_kXkEFgMoRpkVqf5W1y2WcJ6pJtBXUMBCXbhnu3Gw&_nc_ohc=qhrcI6tcPfgQ7kNvwHUSpvt&_nc_oc=AdqkmnX7GQYqS6LVgI1v0pnsYIo9_jkCpzXQ_P7Mil-kmSwE4Ebm0_SL1KZiYO7f6JhPGnCNdk6osXfPPmSafUQj&_nc_zt=23&_nc_ht=scontent.fnbo19-1.fna&_nc_gid=wCAuPSSf2dhIZazmTrNvHQ&_nc_ss=7a3a8&oh=00_Af1tobOcCQUyj6iscLBGBes8TpP820huEcOYEADsyURRbw&oe=69D300BE" alt="Leadership training">
+        <div class="gallery-overlay">
+          <span class="gallery-overlay-cat">Mentorship</span>
+          <div class="gallery-overlay-title">Leadership Skills Training</div>
+          <div class="gallery-overlay-date">July 2025</div>
+        </div>
+        <button class="gallery-zoom" aria-label="View full image">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </button>
+      </div>
+
+      <!-- Item 17 -->
+      <div class="gallery-item reveal reveal-d1" data-cat="nutrition" data-title="Nutrition & Wellness Workshop" data-date="June 2025">
+        <img src="https://scontent.fnbo19-1.fna.fbcdn.net/v/t39.30808-6/616179509_1324639099679535_4443762966281425013_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeHpsHHecw1oyF7B6XrvnmBPNU3lxdMvmUU1TeXF0y-ZRVzJs6_uaG2XrOKwlOb467F0mR6m-QFhsKK821MDjHe9&_nc_ohc=jXHnDt0GnokQ7kNvwFflIRZ&_nc_oc=AdqzKN5TOCuFZGLnN-HvmPZc-GVEY-lQe-qMZ7tuxtB28mfFbx0ax23808l_POaXiBotwBXPhIiC4hBFac3bHVfP&_nc_zt=23&_nc_ht=scontent.fnbo19-1.fna&_nc_gid=2nu-TXZ0UBOSYygOFRqd1Q&_nc_ss=7a3a8&oh=00_Af3lJXQErLmdq-eTBeCEVX9KAvkZwMjfmPKwhN5cDM-ApQ&oe=69D46CC8" alt="Nutrition workshop">
+        <div class="gallery-overlay">
+          <span class="gallery-overlay-cat">Nutrition</span>
+          <div class="gallery-overlay-title">Nutrition & Wellness Workshop</div>
+          <div class="gallery-overlay-date">June 2025</div>
+        </div>
+        <button class="gallery-zoom" aria-label="View full image">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </button>
+      </div>
+
+      <!-- Item 18 -->
+      <div class="gallery-item reveal reveal-d2" data-cat="outreach" data-title="Maternity Support Initiative" data-date="May 2025">
+        <img src="https://scontent.fnbo15-1.fna.fbcdn.net/v/t39.30808-6/621729911_928217679537011_930795371045951732_n.jpg?stp=dst-jpg_s1080x2048_tt6&_nc_cat=101&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeHyUM7SoBXWOvq2bx_V6axBsZLpm8VCFVWxkumbxUIVVeq9YQ1eRMC7hpcUFjeTsHMK3EU4UNnZxmIAyjb7T4Wj&_nc_ohc=DaH9RsAWthkQ7kNvwHCPiTt&_nc_oc=AdpMddCvR0H0oyWmenGE_Wlv08X9KGwTAK2wDvAY5VT6oL0MnNeYFs1eDimSCkWyp2E&_nc_pt=5&_nc_zt=23&_nc_ht=scontent.fnbo15-1.fna&_nc_gid=KZ22SF18k1Fjvk0bldDWMg&_nc_ss=7a3a8&oh=00_Af0LWturplsBL3Yp-9_Gx5dRjkQVkCL0MFoR0aZvMyHd-Q&oe=69D370D7" alt="Maternity support">
+        <div class="gallery-overlay">
+          <span class="gallery-overlay-cat">Outreach</span>
+          <div class="gallery-overlay-title">Maternity Support Initiative</div>
+          <div class="gallery-overlay-date">May 2025</div>
+        </div>
+        <button class="gallery-zoom" aria-label="View full image">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </button>
+      </div>
+
+      <!-- Item 19 -->
+      <div class="gallery-item reveal" data-cat="uniform" data-title="Shoe & Bag Distribution" data-date="April 2025">
+        <img src="https://scontent.fnbo19-2.fna.fbcdn.net/v/t39.30808-6/539754262_813980417627405_6612251560827008417_n.jpg?stp=dst-jpg_s1080x2048_tt6&_nc_cat=105&ccb=1-7&_nc_sid=127cfc&_nc_ohc=VTOXWXgTUewQ7kNvwEkgcYM&_nc_oc=AdqSLmwuD-bb53N8CaTxngo8WvxlTLf-4zS9-Y5yQM6JDZ4FNiphU3usIGLPAroEE1Af5QNwjuYBa4ytYIJqL7E4&_nc_zt=23&_nc_ht=scontent.fnbo19-2.fna&_nc_gid=AKHfYqsgC_3j5czVlCNhBQ&_nc_ss=7a3a8&oh=00_Af2l_sIrKAbzOxoZXqL0gXX-avdqdDvbT0EHSHYAOugq6Q&oe=69D442AB" alt="Shoe and bag distribution">
+        <div class="gallery-overlay">
+          <span class="gallery-overlay-cat">Uniform A Child</span>
+          <div class="gallery-overlay-title">Shoe & Bag Distribution</div>
+          <div class="gallery-overlay-date">April 2025</div>
+        </div>
+        <button class="gallery-zoom" aria-label="View full image">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </button>
+      </div>
+
+      <!-- Item 20 -->
+      <div class="gallery-item reveal reveal-d1" data-cat="education" data-title="Reading Program — Early Literacy" data-date="March 2025">
+        <img src="https://scontent.fnbo15-1.fna.fbcdn.net/v/t39.30808-6/623386216_931556169203162_7570062678470910698_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeEjtA_kDwngJ_Bte2hG7HHjecu-9CJZahJ5y770IllqEiwMTCd1YfcujH4qzdDB0Ejg8PW5EyU-gOXWZK8AJOPK&_nc_ohc=9OnJS6tQCaIQ7kNvwGVHgtA&_nc_oc=AdoszZUZOo1EFqGsvcJZpAwGjVbU049mnvIt6VQgjaYr1Ys6_wFYtyAsOt0ZtY-lPOc&_nc_pt=5&_nc_zt=23&_nc_ht=scontent.fnbo15-1.fna&_nc_gid=7dRInn1YVUPEkGR4ShTgzQ&_nc_ss=7a3a8&oh=00_Af0qNIVYBU0UDxbLeI5wKae4vsg0muMO50YmH8pII7pWyg&oe=69D37B57" alt="Reading program">
+        <div class="gallery-overlay">
+          <span class="gallery-overlay-cat">Education</span>
+          <div class="gallery-overlay-title">Reading Program — Early Literacy</div>
+          <div class="gallery-overlay-date">March 2025</div>
+        </div>
+        <button class="gallery-zoom" aria-label="View full image">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </button>
+      </div>
+
+    </div><!-- end gallery-grid -->
+
+    <!-- LOAD MORE -->
+    <div class="load-more-wrap">
+      <button class="btn-outline" id="loadMoreBtn" style="display:none">
+        Load More Photos
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     STATS STRIP
+     ============================================================ -->
+<section class="stats-strip">
+  <div class="container stats-strip-inner">
+    <div class="reveal">
+      <div class="strip-stat-num">20+</div>
+      <div class="strip-stat-lbl">Albums & Events Documented</div>
+    </div>
+    <div class="reveal reveal-d1">
+      <div class="strip-stat-num">500+</div>
+      <div class="strip-stat-lbl">Photographs in Our Archive</div>
+    </div>
+    <div class="reveal reveal-d2">
+      <div class="strip-stat-num">18+</div>
+      <div class="strip-stat-lbl">Communities Captured</div>
+    </div>
+    <div class="reveal reveal-d3">
+      <div class="strip-stat-num">2019</div>
+      <div class="strip-stat-lbl">Year We Started</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     LIGHTBOX
+     ============================================================ -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" id="lightboxClose">&times;</button>
+    <button class="lightbox-arrow lightbox-prev" id="lightboxPrev">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button class="lightbox-arrow lightbox-next" id="lightboxNext">
+      <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+    <div class="lightbox-img-wrap">
+      <img id="lightboxImg" src="" alt="">
+    </div>
+    <div class="lightbox-info">
+      <div class="lightbox-info-text">
+        <div class="lightbox-info-cat" id="lightboxCat"></div>
+        <div class="lightbox-info-title" id="lightboxTitle"></div>
+        <div class="lightbox-info-date" id="lightboxDate"></div>
+      </div>
+      <div class="lightbox-counter" id="lightboxCounter"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">Binti<span>Care</span></div>
+        <p class="footer-brand-desc">Empowering girls through education, dignity, mentorship, and opportunity since 2019.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn">Fb</a>
+          <a href="#" class="social-btn">Ig</a>
+          <a href="#" class="social-btn">X</a>
+          <a href="#" class="social-btn">Yt</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="index.html#about">About Us</a>
+        <a href="index.html#programs">Programs</a>
+        <a href="index.html#impact">Our Impact</a>
+        <a href="index.html#donate">Donate</a>
+        <a href="news.html">News</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <form class="footer-form" id="contactForm">
+          <input type="text" name="name" placeholder="Full name" required>
+          <input type="email" name="email" placeholder="Email address" required>
+          <select name="interest" required>
+            <option value="">I am interested in…</option>
+            <option>Volunteering</option>
+            <option>Donations</option>
+            <option>Partnership</option>
+            <option>General Inquiry</option>
+          </select>
+          <textarea name="message" rows="3" placeholder="Your message…" required></textarea>
+          <button type="submit">Send Message</button>
+          <p class="form-msg" id="formMsg"></p>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 BintiCare Foundation. All Rights Reserved.</p>
+      <p>Developed by <strong>Baba Nile Digital Africa</strong></p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+/* ============================================================
+   NAV
+   ============================================================ */
+const burger   = document.getElementById('navBurger');
+const navLinks = document.getElementById('navLinks');
+const header   = document.getElementById('navHeader');
+
+burger.addEventListener('click', () => {
+  burger.classList.toggle('open');
+  navLinks.classList.toggle('open');
+});
+function navDD(id) {
+  const dd = document.getElementById(id);
+  if (window.innerWidth <= 768) {
+    document.querySelectorAll('.nav-drop').forEach(d => { if (d.id !== id) d.classList.remove('open'); });
+    dd.classList.toggle('open');
+  }
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('.nav-drop') && window.innerWidth > 768)
+    document.querySelectorAll('.nav-drop').forEach(d => d.classList.remove('open'));
+  if (!e.target.closest('.nav-header') && window.innerWidth <= 768) {
+    navLinks.classList.remove('open');
+    burger.classList.remove('open');
+    document.querySelectorAll('.nav-drop').forEach(d => d.classList.remove('open'));
+  }
+});
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+/* ============================================================
+   FILTER
+   ============================================================ */
+const filterBtns = document.querySelectorAll('.filter-btn');
+const allItems   = document.querySelectorAll('.gallery-item');
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+
+    allItems.forEach(item => {
+      if (filter === 'all' || item.dataset.cat === filter) {
+        item.classList.remove('hidden');
+        // re-trigger reveal if needed
+        item.classList.add('visible');
+      } else {
+        item.classList.add('hidden');
+      }
+    });
+
+    // rebuild visible list for lightbox
+    buildVisibleList();
+  });
+});
+
+/* ============================================================
+   LIGHTBOX
+   ============================================================ */
+const lightbox      = document.getElementById('lightbox');
+const lightboxImg   = document.getElementById('lightboxImg');
+const lightboxCat   = document.getElementById('lightboxCat');
+const lightboxTitle = document.getElementById('lightboxTitle');
+const lightboxDate  = document.getElementById('lightboxDate');
+const lightboxCounter = document.getElementById('lightboxCounter');
+
+let visibleItems = [];
+let currentIndex = 0;
+
+function buildVisibleList() {
+  visibleItems = Array.from(document.querySelectorAll('.gallery-item:not(.hidden)'));
+}
+buildVisibleList();
+
+function openLightbox(index) {
+  currentIndex = index;
+  const item = visibleItems[currentIndex];
+  lightboxImg.src   = item.querySelector('img').src;
+  lightboxImg.alt   = item.querySelector('img').alt;
+  lightboxCat.textContent   = item.dataset.cat.charAt(0).toUpperCase() + item.dataset.cat.slice(1);
+  lightboxTitle.textContent = item.dataset.title;
+  lightboxDate.textContent  = item.dataset.date;
+  lightboxCounter.textContent = `${currentIndex + 1} / ${visibleItems.length}`;
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+}
+function lightboxGo(dir) {
+  currentIndex = (currentIndex + dir + visibleItems.length) % visibleItems.length;
+  openLightbox(currentIndex);
+}
+
+// Attach clicks to zoom buttons
+document.querySelectorAll('.gallery-zoom').forEach((btn, i) => {
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    buildVisibleList();
+    const item = btn.closest('.gallery-item');
+    const idx  = visibleItems.indexOf(item);
+    if (idx !== -1) openLightbox(idx);
+  });
+});
+// Click on image also opens lightbox
+document.querySelectorAll('.gallery-item img').forEach(img => {
+  img.addEventListener('click', () => {
+    buildVisibleList();
+    const item = img.closest('.gallery-item');
+    const idx  = visibleItems.indexOf(item);
+    if (idx !== -1) openLightbox(idx);
+  });
+});
+
+document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+document.getElementById('lightboxPrev').addEventListener('click', () => lightboxGo(-1));
+document.getElementById('lightboxNext').addEventListener('click', () => lightboxGo(1));
+lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+document.addEventListener('keydown', e => {
+  if (!lightbox.classList.contains('open')) return;
+  if (e.key === 'Escape')       closeLightbox();
+  if (e.key === 'ArrowLeft')    lightboxGo(-1);
+  if (e.key === 'ArrowRight')   lightboxGo(1);
+});
+
+/* Touch swipe on lightbox */
+let touchStartX = 0;
+lightbox.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+lightbox.addEventListener('touchend',   e => {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  if (Math.abs(dx) > 50) lightboxGo(dx < 0 ? 1 : -1);
+});
+
+/* ============================================================
+   CONTACT FORM
+   ============================================================ */
+emailjs.init('YOUR_PUBLIC_KEY');
+const contactForm = document.getElementById('contactForm');
+const formMsg     = document.getElementById('formMsg');
+contactForm.addEventListener('submit', e => {
+  e.preventDefault();
+  formMsg.textContent = 'Sending…';
+  emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', contactForm)
+    .then(() => {
+      formMsg.textContent = 'Message sent — thank you!';
+      formMsg.style.color = '#4ade80';
+      contactForm.reset();
+    })
+    .catch(() => {
+      formMsg.textContent = 'Failed to send. Please try again.';
+      formMsg.style.color = '#f87171';
+    });
+});
+</script>
+</body>
+</html>
